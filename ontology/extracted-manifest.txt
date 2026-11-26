@@ -1,0 +1,375 @@
+FILE references/REC-xmlschema11-2-20120405.html
+SECTIONS
+w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes		  W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes
+w3c-recommendation-5-april-2012	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  W3C Recommendation 5 April 2012
+abstract	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  Abstract
+status-of-this-document	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  Status of this Document
+p-changes-since-prev-wd	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  Table of Contents
+appendices	p-changes-since-prev-wd	  Appendices
+1-introduction	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  1 Introduction
+1-1-introduction-to-version-1-1	1-introduction	        1.1 Introduction to Version 1.1
+1-2-purpose	1-introduction	           1.2 Purpose
+1-3-dependencies-on-other-specifications	1-introduction	           1.3 Dependencies on Other Specifications
+loc5321	1-introduction	           1.4 Requirements
+1-5-scope	1-introduction	           1.5 Scope
+1-6-terminology	1-introduction	           1.6 Terminology
+dt-useroption	1-introduction	        1.7 Constraints and Contributions
+dt-cvc	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  2 Datatype System
+2-1-datatype	dt-cvc	        2.1 Datatype
+dt-datatype	dt-cvc	           2.2 Value space
+dt-value-space	dt-datatype	  2.2.1 Identity
+2-2-2-equality	dt-datatype	  2.2.2 Equality
+2-2-3-order	dt-datatype	  2.2.3 Order
+dt-incomparable	dt-cvc	           2.3 The Lexical Space and Lexical Mapping
+dt-literal	dt-incomparable	  2.3.1 Canonical Mapping
+dt-canonical-representation	dt-cvc	        2.4 Datatype Distinctions
+2-4-1-atomic-vs-list-vs-union-datatypes	dt-canonical-representation	  2.4.1 Atomic vs. List vs. Union Datatypes
+dt-union	2-4-1-atomic-vs-list-vs-union-datatypes	  2.4.1.1 Atomic Datatypes
+2-4-1-2-list-datatypes	2-4-1-atomic-vs-list-vs-union-datatypes	  2.4.1.2 List Datatypes
+dt-itemType	2-4-1-atomic-vs-list-vs-union-datatypes	  2.4.1.3 Union datatypes
+dt-active-basic-member	dt-canonical-representation	  2.4.2 Special vs. Primitive vs. Ordinary Datatypes
+dt-ordinary	dt-active-basic-member	  2.4.2.1 Facet-based Restriction
+dt-fb-restriction	dt-active-basic-member	  2.4.2.2 Construction by List
+2-4-2-3-construction-by-union	dt-active-basic-member	  2.4.2.3 Construction by Union
+2-4-3-definition-derivation-restriction-and-construction	dt-canonical-representation	  2.4.3 Definition, Derivation, Restriction, and Construction
+dt-constructed	dt-canonical-representation	  2.4.4 Built-in vs. User-Defined Datatypes
+unkown.contaminated	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  3 Built-in Datatypes and Their Definitions
+built-in-datatype-hierarchy-image-map	unkown.contaminated	        3.1 Namespace considerations
+3-2-special-built-in-datatypes	unkown.contaminated	           3.2 Special Built-in Datatypes
+3-2-1-anysimpletype	3-2-special-built-in-datatypes	  3.2.1 anySimpleType
+dt-anySimpleType	3-2-1-anysimpletype	  3.2.1.1 Value space
+3-2-1-2-lexical-mapping	3-2-1-anysimpletype	  3.2.1.2 Lexical mapping
+3-2-1-3-facets	3-2-1-anysimpletype	  3.2.1.3 Facets
+3-2-2-anyatomictype	3-2-special-built-in-datatypes	  3.2.2 anyAtomicType
+dt-anyAtomicType	3-2-2-anyatomictype	  3.2.2.1 Value space
+3-2-2-2-lexical-mapping	3-2-2-anyatomictype	  3.2.2.2 Lexical mapping
+3-2-2-3-facets	3-2-2-anyatomictype	  3.2.2.3 Facets
+3-3-primitive-datatypes	unkown.contaminated	           3.3 Primitive Datatypes
+3-3-1-string	3-3-primitive-datatypes	  3.3.1 string
+dt-string	3-3-1-string	  3.3.1.1 Value Space
+3-3-1-2-lexical-mapping	3-3-1-string	  3.3.1.2 Lexical Mapping
+nt-stringRep	3-3-1-string	  3.3.1.3  Facets
+string.whiteSpace	3-3-1-string	  3.3.1.4 Derived datatypes
+3-3-2-boolean	3-3-primitive-datatypes	  3.3.2 boolean
+dt-boolean	3-3-2-boolean	  3.3.2.1 Value Space
+3-3-2-2-lexical-mapping	3-3-2-boolean	  3.3.2.2 Lexical Mapping
+nt-booleanRep	3-3-2-boolean	  3.3.2.3  Facets
+boolean.whiteSpace	3-3-primitive-datatypes	  3.3.3 decimal
+dt-decimal-datatype	boolean.whiteSpace	  3.3.3.1 Lexical Mapping
+nt-decimalRep	boolean.whiteSpace	  3.3.3.2  Facets
+decimal.whiteSpace	boolean.whiteSpace	  3.3.3.3 Datatypes based on decimal
+3-3-4-float	3-3-primitive-datatypes	  3.3.4 float
+dt-float	3-3-4-float	  3.3.4.1 Value Space
+3-3-4-2-lexical-mapping	3-3-4-float	  3.3.4.2 Lexical Mapping
+nt-floatRep	3-3-4-float	  3.3.4.3  Facets
+float.whiteSpace	3-3-primitive-datatypes	  3.3.5 double
+dt-double	float.whiteSpace	  3.3.5.1 Value Space
+3-3-5-2-lexical-mapping	float.whiteSpace	  3.3.5.2 Lexical Mapping
+nt-doubleRep	float.whiteSpace	  3.3.5.3  Facets
+double.whiteSpace	3-3-primitive-datatypes	  3.3.6 duration
+dt-duration	double.whiteSpace	  3.3.6.1 Value Space
+two_totally_ordered_subtypes	double.whiteSpace	  3.3.6.2 Lexical Mapping
+nt-durationRep	double.whiteSpace	  3.3.6.3  Facets
+duration.whiteSpace	double.whiteSpace	  3.3.6.4 Related Datatypes
+3-3-7-datetime	3-3-primitive-datatypes	  3.3.7 dateTime
+3-3-7-1-value-space	3-3-7-datetime	  3.3.7.1 Value Space
+con-dateTime-dayValue	3-3-7-datetime	  3.3.7.2 Lexical Mapping
+con-dateTime-day	3-3-7-datetime	  3.3.7.3  Facets
+dateTime.explicitTimezone	3-3-7-datetime	  3.3.7.4 Related Datatypes
+3-3-8-time	3-3-primitive-datatypes	  3.3.8 time
+3-3-8-1-value-space	3-3-8-time	  3.3.8.1 Value Space
+3-3-8-2-lexical-mappings	3-3-8-time	  3.3.8.2 Lexical Mappings
+nt-timeRep	3-3-8-time	  3.3.8.3  Facets
+time.explicitTimezone	3-3-primitive-datatypes	  3.3.9 date
+dt-date	time.explicitTimezone	  3.3.9.1 Value Space
+con-date-dayValue	time.explicitTimezone	  3.3.9.2 Lexical Mapping
+con-date-day	time.explicitTimezone	  3.3.9.3 Facets
+date.explicitTimezone	3-3-primitive-datatypes	  3.3.10 gYearMonth
+3-3-10-1-value-space	date.explicitTimezone	  3.3.10.1 Value Space
+3-3-10-2-lexical-mapping	date.explicitTimezone	  3.3.10.2 Lexical Mapping
+nt-gYearMonthRep	date.explicitTimezone	  3.3.10.3  Facets
+gYearMonth.explicitTimezone	3-3-primitive-datatypes	  3.3.11 gYear
+3-3-11-1-value-space	gYearMonth.explicitTimezone	  3.3.11.1 Value Space
+3-3-11-2-lexical-mapping	gYearMonth.explicitTimezone	  3.3.11.2 Lexical  Mapping
+nt-gYearRep	gYearMonth.explicitTimezone	  3.3.11.3  Facets
+gYear.explicitTimezone	3-3-primitive-datatypes	  3.3.12 gMonthDay
+3-3-12-1-value-space	gYear.explicitTimezone	  3.3.12.1 Value Space
+con-gMonthDay-dayValue	gYear.explicitTimezone	  3.3.12.2 Lexical  Mapping
+con-gMonthDay-day	gYear.explicitTimezone	  3.3.12.3  Facets
+gMonthDay.explicitTimezone	3-3-primitive-datatypes	  3.3.13 gDay
+dt-gday	gMonthDay.explicitTimezone	  3.3.13.1 Value Space
+3-3-13-2-lexical-mapping	gMonthDay.explicitTimezone	  3.3.13.2 Lexical Mapping
+nt-gDayRep	gMonthDay.explicitTimezone	  3.3.13.3  Facets
+gDay.explicitTimezone	3-3-primitive-datatypes	  3.3.14 gMonth
+3-3-14-1-value-space	gDay.explicitTimezone	  3.3.14.1 Value Space
+3-3-14-2-lexical-mapping	gDay.explicitTimezone	  3.3.14.2 Lexical  Mapping
+nt-gMonthRep	gDay.explicitTimezone	  3.3.14.3  Facets
+gMonth.explicitTimezone	3-3-primitive-datatypes	  3.3.15 hexBinary
+dt-hexBinary	gMonth.explicitTimezone	  3.3.15.1 Value Space
+3-3-15-2-lexical-mapping	gMonth.explicitTimezone	  3.3.15.2 Lexical Mapping
+nt-hexBinary	gMonth.explicitTimezone	  3.3.15.3  Facets
+hexBinary.whiteSpace	3-3-primitive-datatypes	  3.3.16 base64Binary
+dt-base64Binary	hexBinary.whiteSpace	  3.3.16.1 Value Space
+3-3-16-2-lexical-mapping	hexBinary.whiteSpace	  3.3.16.2 Lexical Mapping
+nt-CanonicalPadded	hexBinary.whiteSpace	  3.3.16.3  Facets
+base64Binary.whiteSpace	3-3-primitive-datatypes	  3.3.17 anyURI
+dt-anyURI	base64Binary.whiteSpace	  3.3.17.1 Value Space
+3-3-17-2-lexical-mapping	base64Binary.whiteSpace	  3.3.17.2 Lexical Mapping
+3-3-17-3-facets	base64Binary.whiteSpace	  3.3.17.3  Facets
+anyURI.whiteSpace	3-3-primitive-datatypes	  3.3.18 QName
+dt-QName	anyURI.whiteSpace	  3.3.18.1  Facets
+QName.whiteSpace	3-3-primitive-datatypes	  3.3.19 NOTATION
+enumeration-required-notation	QName.whiteSpace	  3.3.19.1  Facets
+NOTATION.whiteSpace	unkown.contaminated	        3.4 Other Built-in Datatypes
+3-4-1-normalizedstring	NOTATION.whiteSpace	  3.4.1 normalizedString
+dt-normalizedString	3-4-1-normalizedstring	  3.4.1.1  Facets
+normalizedString.whiteSpace	3-4-1-normalizedstring	  3.4.1.2 Derived datatypes
+3-4-2-token	NOTATION.whiteSpace	  3.4.2 token
+dt-token	3-4-2-token	  3.4.2.1  Facets
+token.whiteSpace	3-4-2-token	  3.4.2.2 Derived datatypes
+3-4-3-language	NOTATION.whiteSpace	  3.4.3 language
+xml.lang.and.language	3-4-3-language	  3.4.3.1  Facets
+language.pattern	NOTATION.whiteSpace	  3.4.4 NMTOKEN
+dt-NMTOKEN	language.pattern	  3.4.4.1  Facets
+NMTOKEN.pattern	language.pattern	  3.4.4.2 Related datatypes
+3-4-5-nmtokens	NOTATION.whiteSpace	  3.4.5 NMTOKENS
+dt-NMTOKENS	3-4-5-nmtokens	  3.4.5.1  Facets
+NMTOKENS.whiteSpace	NOTATION.whiteSpace	  3.4.6 Name
+dt-Name	NMTOKENS.whiteSpace	  3.4.6.1  Facets
+Name.pattern	NMTOKENS.whiteSpace	  3.4.6.2 Derived datatypes
+3-4-7-ncname	NOTATION.whiteSpace	  3.4.7 NCName
+dt-NCName	3-4-7-ncname	  3.4.7.1  Facets
+NCName.pattern	3-4-7-ncname	  3.4.7.2 Derived datatypes
+3-4-8-id	NOTATION.whiteSpace	  3.4.8 ID
+dt-ID	3-4-8-id	  3.4.8.1  Facets
+3-4-9-idref	NOTATION.whiteSpace	  3.4.9 IDREF
+dt-IDREF	3-4-9-idref	  3.4.9.1  Facets
+3-4-9-2-related-datatypes	3-4-9-idref	  3.4.9.2 Related datatypes
+3-4-10-idrefs	NOTATION.whiteSpace	  3.4.10 IDREFS
+dt-IDREFS	3-4-10-idrefs	  3.4.10.1  Facets
+IDREFS.whiteSpace	NOTATION.whiteSpace	  3.4.11 ENTITY
+dt-ENTITY	IDREFS.whiteSpace	  3.4.11.1  Facets
+3-4-11-2-related-datatypes	IDREFS.whiteSpace	  3.4.11.2 Related datatypes
+3-4-12-entities	NOTATION.whiteSpace	  3.4.12 ENTITIES
+dt-ENTITIES	3-4-12-entities	  3.4.12.1  Facets
+ENTITIES.whiteSpace	NOTATION.whiteSpace	  3.4.13 integer
+dt-integer-datatype	ENTITIES.whiteSpace	  3.4.13.1 Lexical representation
+3-4-13-2-canonical-representation	ENTITIES.whiteSpace	  3.4.13.2 Canonical representation
+3-4-13-3-facets	ENTITIES.whiteSpace	  3.4.13.3 Facets
+integer.pattern	ENTITIES.whiteSpace	  3.4.13.4 Derived datatypes
+3-4-14-nonpositiveinteger	NOTATION.whiteSpace	  3.4.14 nonPositiveInteger
+dt-nonPositiveInteger	3-4-14-nonpositiveinteger	  3.4.14.1 Lexical representation
+3-4-14-2-canonical-representation	3-4-14-nonpositiveinteger	  3.4.14.2 Canonical representation
+3-4-14-3-facets	3-4-14-nonpositiveinteger	  3.4.14.3  Facets
+nonPositiveInteger.maxInclusive	3-4-14-nonpositiveinteger	  3.4.14.4 Derived datatypes
+3-4-15-negativeinteger	NOTATION.whiteSpace	  3.4.15 negativeInteger
+dt-negativeInteger	3-4-15-negativeinteger	  3.4.15.1 Lexical representation
+3-4-15-2-canonical-representation	3-4-15-negativeinteger	  3.4.15.2 Canonical representation
+3-4-15-3-facets	3-4-15-negativeinteger	  3.4.15.3  Facets
+negativeInteger.maxInclusive	NOTATION.whiteSpace	  3.4.16 long
+dt-long	negativeInteger.maxInclusive	  3.4.16.1 Lexical Representation
+3-4-16-2-canonical-representation	negativeInteger.maxInclusive	  3.4.16.2 Canonical Representation
+3-4-16-3-facets	negativeInteger.maxInclusive	  3.4.16.3  Facets
+long.minInclusive	negativeInteger.maxInclusive	  3.4.16.4 Derived datatypes
+3-4-17-int	NOTATION.whiteSpace	  3.4.17 int
+dt-int	3-4-17-int	  3.4.17.1 Lexical Representation
+3-4-17-2-canonical-representation	3-4-17-int	  3.4.17.2 Canonical representation
+3-4-17-3-facets	3-4-17-int	  3.4.17.3  Facets
+int.minInclusive	3-4-17-int	  3.4.17.4 Derived datatypes
+3-4-18-short	NOTATION.whiteSpace	  3.4.18 short
+dt-short	3-4-18-short	  3.4.18.1 Lexical representation
+3-4-18-2-canonical-representation	3-4-18-short	  3.4.18.2 Canonical representation
+3-4-18-3-facets	3-4-18-short	  3.4.18.3  Facets
+short.minInclusive	3-4-18-short	  3.4.18.4 Derived datatypes
+3-4-19-byte	NOTATION.whiteSpace	  3.4.19 byte
+dt-byte	3-4-19-byte	  3.4.19.1 Lexical representation
+3-4-19-2-canonical-representation	3-4-19-byte	  3.4.19.2 Canonical representation
+3-4-19-3-facets	3-4-19-byte	  3.4.19.3  Facets
+byte.minInclusive	NOTATION.whiteSpace	  3.4.20 nonNegativeInteger
+dt-nonNegativeInteger	byte.minInclusive	  3.4.20.1 Lexical representation
+3-4-20-2-canonical-representation	byte.minInclusive	  3.4.20.2 Canonical representation
+3-4-20-3-facets	byte.minInclusive	  3.4.20.3  Facets
+nonNegativeInteger.minInclusive	byte.minInclusive	  3.4.20.4 Derived datatypes
+3-4-21-unsignedlong	NOTATION.whiteSpace	  3.4.21 unsignedLong
+dt-unsignedLong	3-4-21-unsignedlong	  3.4.21.1 Lexical representation
+3-4-21-2-canonical-representation	3-4-21-unsignedlong	  3.4.21.2 Canonical representation
+3-4-21-3-facets	3-4-21-unsignedlong	  3.4.21.3  Facets
+unsignedLong.maxInclusive	3-4-21-unsignedlong	  3.4.21.4 Derived datatypes
+3-4-22-unsignedint	NOTATION.whiteSpace	  3.4.22 unsignedInt
+dt-unsignedInt	3-4-22-unsignedint	  3.4.22.1 Lexical representation
+3-4-22-2-canonical-representation	3-4-22-unsignedint	  3.4.22.2 Canonical representation
+3-4-22-3-facets	3-4-22-unsignedint	  3.4.22.3  Facets
+unsignedInt.maxInclusive	3-4-22-unsignedint	  3.4.22.4 Derived datatypes
+3-4-23-unsignedshort	NOTATION.whiteSpace	  3.4.23 unsignedShort
+dt-unsignedShort	3-4-23-unsignedshort	  3.4.23.1 Lexical representation
+3-4-23-2-canonical-representation	3-4-23-unsignedshort	  3.4.23.2 Canonical representation
+3-4-23-3-facets	3-4-23-unsignedshort	  3.4.23.3  Facets
+unsignedShort.maxInclusive	3-4-23-unsignedshort	  3.4.23.4 Derived datatypes
+3-4-24-unsignedbyte	NOTATION.whiteSpace	  3.4.24 unsignedByte
+dt-unsignedByte	3-4-24-unsignedbyte	  3.4.24.1 Lexical representation
+3-4-24-2-canonical-representation	3-4-24-unsignedbyte	  3.4.24.2 Canonical representation
+3-4-24-3-facets	3-4-24-unsignedbyte	  3.4.24.3  Facets
+unsignedByte.maxInclusive	NOTATION.whiteSpace	  3.4.25 positiveInteger
+dt-positiveInteger	unsignedByte.maxInclusive	  3.4.25.1 Lexical representation
+3-4-25-2-canonical-representation	unsignedByte.maxInclusive	  3.4.25.2 Canonical representation
+3-4-25-3-facets	unsignedByte.maxInclusive	  3.4.25.3  Facets
+positiveInteger.minInclusive	NOTATION.whiteSpace	  3.4.26 yearMonthDuration
+dt-yearMonthDuration	positiveInteger.minInclusive	  3.4.26.1 The  yearMonthDuration  Lexical Mapping
+nt-yearMonthDurationRep	positiveInteger.minInclusive	  3.4.26.2  Facets
+yearMonthDuration.pattern	NOTATION.whiteSpace	  3.4.27 dayTimeDuration
+dt-dayTimeDuration	yearMonthDuration.pattern	  3.4.27.1 The  dayTimeDuration  Lexical Space
+nt-dayTimeDurationRep	yearMonthDuration.pattern	  3.4.27.2  Facets
+dayTimeDuration.pattern	NOTATION.whiteSpace	  3.4.28 dateTimeStamp
+dt-dateTimeStamp	dayTimeDuration.pattern	  3.4.28.1 The  dateTimeStamp  Lexical Space
+nt-dateTimeStampRep	dayTimeDuration.pattern	  3.4.28.2  Facets
+dateTimeStamp.explicitTimezone	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  4 Datatype components
+dt-owner	dateTimeStamp.explicitTimezone	        4.1 Simple Type Definition
+4-1-1-the-simple-type-definition-schema-component	dt-owner	  4.1.1 The Simple Type Definition Schema Component
+std-member_type_definitions	dt-owner	  4.1.2 XML Representation of Simple Type Definition Schema Components
+std-ancestor	dt-owner	  4.1.3 Constraints on XML Representation of Simple Type Definition
+src-union-memberTypes-or-simpleTypes	dt-owner	  4.1.4 Simple Type Definition Validation Rules
+dv_vfacets	dt-owner	  4.1.5 Constraints on Simple Type Definition Schema Components
+cos-applicable-facets	dt-owner	  4.1.6 Built-in Simple Type Definitions
+dummy-ddef	dateTimeStamp.explicitTimezone	           4.2 Fundamental Facets
+dt-fundamental-facet	dummy-ddef	  4.2.1 ordered
+dt-ordered	dt-fundamental-facet	  4.2.1.1 The ordered Schema Component
+x040428	dummy-ddef	  4.2.2 bounded
+4-2-2-1-the-bounded-schema-component	x040428	  4.2.2.1 The bounded Schema Component
+ff-b-value	dummy-ddef	  4.2.3 cardinality
+4-2-3-1-the-cardinality-schema-component	ff-b-value	  4.2.3.1 The cardinality Schema Component
+ff-c-value	dummy-ddef	  4.2.4 numeric
+4-2-4-1-the-numeric-schema-component	ff-c-value	  4.2.4.1 The numeric Schema Component
+ff-n-value	dateTimeStamp.explicitTimezone	        4.3 Constraining Facets
+dt-unknown-f	ff-n-value	  4.3.1 length
+dt-length	dt-unknown-f	  4.3.1.1 The length Schema Component
+f-l-fixed	dt-unknown-f	  4.3.1.2 XML Representation of length Schema Components
+element-length	dt-unknown-f	  4.3.1.3 length Validation Rules
+cvc-length-valid	dt-unknown-f	  4.3.1.4 Constraints on length Schema Components
+length-valid-restriction	ff-n-value	  4.3.2 minLength
+dt-minLength	length-valid-restriction	  4.3.2.1 The minLength Schema Component
+f-mil-fixed	length-valid-restriction	  4.3.2.2 XML Representation of minLength Schema Component
+element-minLength	length-valid-restriction	  4.3.2.3 minLength Validation Rules
+cvc-minLength-valid	length-valid-restriction	  4.3.2.4 Constraints on minLength Schema Components
+minLength-valid-restriction	ff-n-value	  4.3.3 maxLength
+dt-maxLength	minLength-valid-restriction	  4.3.3.1 The maxLength Schema Component
+f-mal-fixed	minLength-valid-restriction	  4.3.3.2 XML Representation of maxLength Schema Components
+element-maxLength	minLength-valid-restriction	  4.3.3.3 maxLength Validation Rules
+cvc-maxLength-valid	minLength-valid-restriction	  4.3.3.4 Constraints on maxLength Schema Components
+maxLength-valid-restriction	ff-n-value	  4.3.4 pattern
+dt-pattern	maxLength-valid-restriction	  4.3.4.1 The pattern Schema Component
+f-p-value	maxLength-valid-restriction	  4.3.4.2 XML Representation of pattern Schema Components
+l-R	maxLength-valid-restriction	  4.3.4.3 Constraints on XML Representation of pattern
+src-pattern-value	maxLength-valid-restriction	  4.3.4.4 pattern Validation Rules
+cvc-pattern-valid	maxLength-valid-restriction	  4.3.4.5 Constraints on pattern Schema Components
+cos-pattern-restriction	ff-n-value	  4.3.5 enumeration
+dt-enumeration	cos-pattern-restriction	  4.3.5.1 The enumeration Schema Component
+f-e-value	cos-pattern-restriction	  4.3.5.2 XML Representation of enumeration Schema Components
+element-enumeration	cos-pattern-restriction	  4.3.5.3 Constraints on XML Representation of enumeration
+src-enumeration-value	cos-pattern-restriction	  4.3.5.4 enumeration Validation Rules
+cvc-enumeration-valid	cos-pattern-restriction	  4.3.5.5 Constraints on enumeration Schema Components
+enumeration-valid-restriction	ff-n-value	  4.3.6 whiteSpace
+dt-whiteSpace	enumeration-valid-restriction	  4.3.6.1 The whiteSpace Schema Component
+f-w-fixed	enumeration-valid-restriction	  4.3.6.2 XML Representation of whiteSpace Schema Components
+element-whiteSpace	enumeration-valid-restriction	  4.3.6.3 whiteSpace Validation Rules
+4-3-6-4-constraints-on-whitespace-schema-components	enumeration-valid-restriction	  4.3.6.4 Constraints on whiteSpace Schema Components
+whiteSpace-valid-restriction	ff-n-value	  4.3.7 maxInclusive
+dt-maxInclusive	whiteSpace-valid-restriction	  4.3.7.1 The maxInclusive Schema Component
+f-mai-fixed	whiteSpace-valid-restriction	  4.3.7.2 XML Representation of maxInclusive Schema Components
+element-maxInclusive	whiteSpace-valid-restriction	  4.3.7.3 maxInclusive Validation Rules
+cvc-maxInclusive-valid	whiteSpace-valid-restriction	  4.3.7.4 Constraints on maxInclusive Schema Components
+maxInclusive-valid-restriction	ff-n-value	  4.3.8 maxExclusive
+dt-maxExclusive	maxInclusive-valid-restriction	  4.3.8.1 The maxExclusive Schema Component
+f-mae-fixed	maxInclusive-valid-restriction	  4.3.8.2 XML Representation of maxExclusive Schema Components
+element-maxExclusive	maxInclusive-valid-restriction	  4.3.8.3 maxExclusive Validation Rules
+cvc-maxExclusive-valid	maxInclusive-valid-restriction	  4.3.8.4 Constraints on maxExclusive Schema Components
+maxExclusive-valid-restriction	ff-n-value	  4.3.9 minExclusive
+dt-minExclusive	maxExclusive-valid-restriction	  4.3.9.1 The minExclusive Schema Component
+f-mie-fixed	maxExclusive-valid-restriction	  4.3.9.2 XML Representation of minExclusive Schema Components
+element-minExclusive	maxExclusive-valid-restriction	  4.3.9.3 minExclusive Validation Rules
+cvc-minExclusive-valid	maxExclusive-valid-restriction	  4.3.9.4 Constraints on minExclusive Schema Components
+minExclusive-valid-restriction	ff-n-value	  4.3.10 minInclusive
+dt-minInclusive	minExclusive-valid-restriction	  4.3.10.1 The minInclusive Schema Component
+f-mii-fixed	minExclusive-valid-restriction	  4.3.10.2 XML Representation of minInclusive Schema Components
+element-minInclusive	minExclusive-valid-restriction	  4.3.10.3 minInclusive Validation Rules
+cvc-minInclusive-valid	minExclusive-valid-restriction	  4.3.10.4 Constraints on minInclusive Schema Components
+minInclusive-valid-restriction	ff-n-value	  4.3.11 totalDigits
+dt-totalDigits	minInclusive-valid-restriction	  4.3.11.1 The totalDigits Schema Component
+f-td-fixed	minInclusive-valid-restriction	  4.3.11.2 XML Representation of totalDigits Schema Components
+element-totalDigits	minInclusive-valid-restriction	  4.3.11.3 totalDigits Validation Rules
+cvc-totalDigits-valid	minInclusive-valid-restriction	  4.3.11.4 Constraints on totalDigits Schema Components
+totalDigits-valid-restriction	ff-n-value	  4.3.12 fractionDigits
+dt-fractionDigits	totalDigits-valid-restriction	  4.3.12.1 The fractionDigits Schema Component
+f-fd-fixed	totalDigits-valid-restriction	  4.3.12.2 XML Representation of fractionDigits Schema Components
+element-fractionDigits	totalDigits-valid-restriction	  4.3.12.3 fractionDigits Validation Rules
+cvc-fractionDigits-valid	totalDigits-valid-restriction	  4.3.12.4 Constraints on fractionDigits Schema Components
+fractionDigits-valid-restriction	ff-n-value	  4.3.13 Assertions
+dt-assertions	fractionDigits-valid-restriction	  4.3.13.1 The assertions Schema Component
+f-a-value	fractionDigits-valid-restriction	  4.3.13.2 XML Representation of assertions Schema Components
+element-assertion	fractionDigits-valid-restriction	  4.3.13.3 Assertions Validation Rules
+cvc-assertions-valid	fractionDigits-valid-restriction	  4.3.13.4 Constraints on assertions Schema Components
+cos-assertions-restriction	ff-n-value	  4.3.14 explicitTimezone
+dt-timezone	cos-assertions-restriction	  4.3.14.1 The explicitTimezone Schema Component
+f-tz-fixed	cos-assertions-restriction	  4.3.14.2 XML Representation of explicitTimezone Schema Components
+element-explicitTimezone	cos-assertions-restriction	  4.3.14.3 explicitTimezone Validation Rules
+cvc-explicitTimezone-valid	cos-assertions-restriction	  4.3.14.4 Constraints on explicitTimezone Schema Components
+timezone-valid-restriction	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  5 Conformance
+key-impl-dep	timezone-valid-restriction	        5.1 Host Languages
+5-2-independent-implementations	timezone-valid-restriction	           5.2 Independent implementations
+map-xml-component	timezone-valid-restriction	           5.3 Conformance of data
+5-4-partial-implementation-of-infinite-datatypes	timezone-valid-restriction	        5.4 Partial Implementation of Infinite Datatypes
+loc6048	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  A Schema for Schema Documents (Datatypes)  (normative)
+explicitTimezone	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  B DTD for Datatype Definitions (non-normative)
+dtd-for-datatypes	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  C Illustrative XML representations for the built-in simple type definitions
+c-1-illustrative-xml-representations-for-the-built-in-primitive-type-definitions	dtd-for-datatypes	        C.1 Illustrative XML representations for the built-in primitive type definitions
+NOTATION.whiteSpace	dtd-for-datatypes	        C.2 Illustrative XML representations for the built-in ordinary type definitions
+dateTimeStamp.explicitTimezone	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  D Built-up Value Spaces
+b3226move.n1	dateTimeStamp.explicitTimezone	        D.1 Numerical Values
+dt-mod	b3226move.n1	  D.1.1 Exact Lexical Mappings
+summary-f-specValCanMap	dateTimeStamp.explicitTimezone	        D.2 Date/time Values
+dt-leapsec	summary-f-specValCanMap	  D.2.1 The Seven-property Model
+summary-vp-dt-timeOnTimeline	summary-f-specValCanMap	  D.2.2 Lexical Mappings
+summary-f-tzCanFragMap	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  E Function Definitions
+e-1-generic-number-related-functions	summary-f-tzCanFragMap	        E.1 Generic Number-related Functions
+f-doubleCanmap	summary-f-tzCanFragMap	           E.2 Duration-related Definitions
+f-dayTimeDurationCanMap	summary-f-tzCanFragMap	           E.3 Date/time-related Definitions
+e-3-1-normalization-of-property-values	f-dayTimeDurationCanMap	  E.3.1 Normalization of property values
+f-dt-normSe	f-dayTimeDurationCanMap	  E.3.2 Auxiliary Functions
+p-setDTFromRaw	f-dayTimeDurationCanMap	  E.3.3 Adding durations to dateTimes
+new_g16	f-dayTimeDurationCanMap	  E.3.4 Time on timeline
+vp-dt-timeOnTimeline	f-dayTimeDurationCanMap	  E.3.5 Lexical mappings
+vp-gMonthLexRep	f-dayTimeDurationCanMap	  E.3.6 Canonical Mappings
+vp-gMonthCanRep	summary-f-tzCanFragMap	        E.4 Lexical and Canonical Mappings for Other Datatypes
+f-booleanCanmap	vp-gMonthCanRep	  E.4.1 Lexical and canonical mappings for  hexBinary 
+f-hexDigitCanonical	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  F Datatypes and Facets
+f-1-fundamental-facets	f-hexDigitCanonical	     F.1 Fundamental Facets
+g-regular-expressions	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  G Regular Expressions
+g-1-regular-expressions-and-branches	g-regular-expressions	        G.1 Regular expressions and branches
+nt-branch	g-regular-expressions	           G.2 Pieces, atoms, quantifiers
+nt-atom	g-regular-expressions	           G.3 Characters and metacharacters
+nt-NormalChar	g-regular-expressions	        G.4 Character Classes
+nt-charClass	nt-NormalChar	  G.4.1 Character class expressions
+nt-SingleCharNoEsc	nt-NormalChar	  G.4.2 Character Class Escapes
+nt-charClassEsc	nt-SingleCharNoEsc	  G.4.2.1 Single-character escapes
+nt-SingleCharEsc	nt-SingleCharNoEsc	  G.4.2.2 Category escapes
+nt-Others	nt-SingleCharNoEsc	  G.4.2.3 Block escapes
+eg-isbasiclatin	nt-SingleCharNoEsc	  G.4.2.4 Unrecognized category escapes
+g-4-2-5-multi-character-escapes	nt-SingleCharNoEsc	  G.4.2.5 Multi-character escapes
+nt-WildcardEsc	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  H Implementation-defined and implementation-dependent features (normative)
+h-1-implementation-defined-features	nt-WildcardEsc	        H.1 Implementation-defined features
+h-2-implementation-dependent-features	nt-WildcardEsc	        H.2 Implementation-dependent features
+i-changes-since-version-1-0	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  I Changes since version 1.0
+i-1-datatypes-and-facets	i-changes-since-version-1-0	        I.1 Datatypes and Facets
+i-2-numerical-datatypes	i-changes-since-version-1-0	           I.2 Numerical Datatypes
+i-3-date-time-datatypes	i-changes-since-version-1-0	           I.3 Date/time Datatypes
+i-4-other-changes	i-changes-since-version-1-0	        I.4 Other changes
+j-glossary-non-normative	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  J Glossary (non-normative)
+gl-implement-all-vr	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  K References
+k-1-normative	gl-implement-all-vr	        K.1 Normative
+structural-schemas	gl-implement-all-vr	        K.2 Non-normative
+XSL	w3c-xml-schema-definition-language-xsd-1-1-part-2-datatypes	  L Acknowledgements (non-normative)
+PRODUCTIONS
+PROVISIONS
+3-4-3-language	MUST NOT	Note: [BCP 47] specifies that language codes "are to be treated as case insensitive; there exist conventions for capitalization of some of the subtags, but these MUST NOT be taken to carry meaning." Since the language datatype is derived from string , it inherits from string a one-to-one mapping from lexical representations to values.
+explicitTimezone	REQUIRED	--> <!ENTITY % minBound "(%minInclusive; | %minExclusive;)"> <!ENTITY % maxBound "(%maxInclusive; | %maxExclusive;)"> <!ENTITY % bounds "%minBound; | %maxBound;"> <!ENTITY % numeric "%totalDigits; | %fractionDigits;"> <!ENTITY % ordered "%bounds; | %numeric;"> <!ENTITY % unordered "%pattern; | %enumeration; | %whiteSpace; | %length; | %maxLength; | %minLength; | %assertion; | %explicitTimezone;"> <!ENTITY % implementation-defined-facets ""> <!ENTITY % facet "%ordered; | %unordered; %implementation-defined-facets;"> <!ENTITY % facetAttr "value CDATA #REQUIRED id ID #IMPLIED"> <!ENTITY % fixedAttr "fixed %boolean; #IMPLIED"> <!ENTITY % facetModel "(%annotation;)?"> <!ELEMENT %simpleType; ((%annotation;)?, (%restriction; | %list; | %union;))> <!ATTLIST %simpleType; name %NCName; #IMPLIED final %simpleDerivationSet; #IMPLIED id ID #IMPLIED %simpleTypeAttrs;> <!-- name is required at top level --> <!ELEMENT %restriction; ((%annotation;)?, (%restriction1; | ((%simpleType;)?,(%facet;)*)), (%attrDecls;))> <!ATTLIST %restriction; base %QName; #IMPLIED id ID #IMPLIED %restrictionAttrs;> <!-- base and simpleType child are mutually exclusive, one is required.
+c-1-illustrative-xml-representations-for-the-built-in-primitive-type-definitions	REQUIRED	The (not a) schema document for primitive built-in type definitions <?xml version='1.0'?> <!DOCTYPE xs:schema SYSTEM "../namespace/XMLSchema.dtd" [ <!-- keep this schema XML1.0 DTD valid --> <!ENTITY % schemaAttrs 'xmlns:hfp CDATA #IMPLIED'> <!ELEMENT hfp:hasFacet EMPTY> <!ATTLIST hfp:hasFacet name NMTOKEN #REQUIRED> <!ELEMENT hfp:hasProperty EMPTY> <!ATTLIST hfp:hasProperty name NMTOKEN #REQUIRED value CDATA #REQUIRED> ]> <xs:schema xmlns:hfp="http://www.w3.org/2001/XMLSchema-hasFacetAndProperty" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" xml:lang="en" targetNamespace="http://www.w3.org/2001/XMLSchema"> <xs:annotation> <xs:documentation> This document contains XML elements which look like definitions for the primitive datatypes.
+NOTATION.whiteSpace	REQUIRED	Illustrative schema document for derived built-in type definitions <?xml version='1.0'?> <!DOCTYPE xs:schema SYSTEM "../namespace/XMLSchema.dtd" [ <!-- keep this schema XML1.0 DTD valid --> <!ENTITY % schemaAttrs 'xmlns:hfp CDATA #IMPLIED'> <!ELEMENT hfp:hasFacet EMPTY> <!ATTLIST hfp:hasFacet name NMTOKEN #REQUIRED> <!ELEMENT hfp:hasProperty EMPTY> <!ATTLIST hfp:hasProperty name NMTOKEN #REQUIRED value CDATA #REQUIRED> ]> <xs:schema xmlns:hfp="http://www.w3.org/2001/XMLSchema-hasFacetAndProperty" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" xml:lang="en" targetNamespace="http://www.w3.org/2001/XMLSchema"> <xs:annotation> <xs:documentation> This document contains XML representations for the ordinary non-primitive built-in datatypes </xs:documentation> </xs:annotation> <xs:simpleType name="normalizedString" id="normalizedString"> <xs:annotation> <xs:documentation source="http://www.w3.org/TR/xmlschema11-2/#normalizedString"/> </xs:annotation> <xs:restriction base="xs:string"> <xs:whiteSpace value="replace" id="normalizedString.whiteSpace"/> </xs:restriction> </xs:simpleType> <xs:simpleType name="token" id="token"> <xs:annotation> <xs:documentation source="http://www.w3.org/TR/xmlschema11-2/#token"/> </xs:annotation> <xs:restriction base="xs:normalizedString"> <xs:whiteSpace value="collapse" id="token.whiteSpace"/> </xs:restriction> </xs:simpleType> <xs:simpleType name="language" id="language"> <xs:annotation> <xs:documentation source="http://www.w3.org/TR/xmlschema11-2/#language"/> </xs:annotation> <xs:restriction base="xs:token"> <xs:pattern value="[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*" id="language.pattern"> <xs:annotation> <xs:documentation source="http://www.ietf.org/rfc/bcp/bcp47.txt"> pattern specifies the content of section 2.12 of XML 1.0e2 and RFC 3066 (Revised version of RFC 1766).

@@ -1,0 +1,228 @@
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Facets are constraints, not qualities. A datatype is not an endurant, so a
+# facet does not use gufo:hasQualityValue. Assertion evaluation and regular
+# expressions stay recorded. This module declares no XDM class.
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#facets> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xsddt#values> ,
+            <http://purl.org/nemo/gufo#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XSD 1.1 Part 2 facets"@en ;
+    rdfs:comment """Fundamental and constraining facets. No XDM class. No XPath 2.0 import."""@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+xsddt:FundamentalFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "fundamental facet"@en ;
+    skos:definition "A facet that reports a property of a value space, such as its order or its cardinality. It is not a quality of an endurant."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "4.2" .
+
+xsddt:ConstrainingFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "constraining facet"@en ;
+    skos:definition "A facet that restricts the value space or the lexical space of a datatype. The facet is the constraint. It is not a quality."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The parent constraint is markup:Constraint."@en ;
+    cov:clauseNumber "4.3" .
+
+xsddt:OrderValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:OrderedFacet ;
+    rdfs:label "order value"@en ;
+    skos:definition "The ordered fundamental-facet value of a datatype: false, partial, or total."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en .
+
+xsddt:orderFalse a xsddt:OrderValue ;
+    rdfs:label "ordered false"@en .
+xsddt:orderPartial a xsddt:OrderValue ;
+    rdfs:label "ordered partial"@en .
+xsddt:orderTotal a xsddt:OrderValue ;
+    rdfs:label "ordered total"@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( xsddt:orderFalse xsddt:orderPartial xsddt:orderTotal ) .
+
+xsddt:hasOrder a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has order"@en ;
+    skos:definition "Relates a datatype to its ordered fundamental-facet value."@en ;
+    rdfs:domain xsddt:Datatype ;
+    rdfs:range xsddt:OrderValue ;
+    rdfs:comment "Not a quality value and not a relator."@en ;
+    cov:clauseNumber "4.2" .
+
+xsddt:WhiteSpaceValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:WhiteSpaceFacet ;
+    rdfs:label "whiteSpace value"@en ;
+    skos:definition "The whiteSpace constraining-facet value: preserve, replace, or collapse."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en .
+
+xsddt:preserve a xsddt:WhiteSpaceValue ;
+    rdfs:label "preserve"@en .
+xsddt:replace a xsddt:WhiteSpaceValue ;
+    rdfs:label "replace"@en .
+xsddt:collapse a xsddt:WhiteSpaceValue ;
+    rdfs:label "collapse"@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( xsddt:preserve xsddt:replace xsddt:collapse ) .
+
+xsddt:hasWhiteSpace a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has whiteSpace"@en ;
+    skos:definition "Relates a datatype to its whiteSpace facet value."@en ;
+    rdfs:domain xsddt:Datatype ;
+    rdfs:range xsddt:WhiteSpaceValue ;
+    rdfs:comment "Not a quality value and not a relator."@en ;
+    cov:clauseNumber "4.3" .
+
+xsddt:TimezonePresence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:ExplicitTimezoneFacet ;
+    rdfs:label "timezone presence"@en ;
+    skos:definition "The explicitTimezone value: required, prohibited, or optional."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en .
+
+xsddt:timezoneRequired a xsddt:TimezonePresence ;
+    rdfs:label "required"@en .
+xsddt:timezoneProhibited a xsddt:TimezonePresence ;
+    rdfs:label "prohibited"@en .
+xsddt:timezoneOptional a xsddt:TimezonePresence ;
+    rdfs:label "optional"@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( xsddt:timezoneRequired xsddt:timezoneProhibited xsddt:timezoneOptional ) .
+
+xsddt:OrderedFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:FundamentalFacet ;
+    rdfs:label "ordered facet"@en ;
+    skos:definition "The fundamental facet that records whether a value space is unordered, partially ordered, or totally ordered."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "4.2" .
+
+xsddt:BoundedFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:FundamentalFacet ;
+    rdfs:label "bounded facet"@en ;
+    skos:definition "The fundamental facet that records whether a value space has a bound."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "4.2" .
+
+xsddt:CardinalityFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:FundamentalFacet ;
+    rdfs:label "cardinality facet"@en ;
+    skos:definition "The fundamental facet that records whether a value space is finite or infinite."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "4.2" .
+
+xsddt:NumericFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:FundamentalFacet ;
+    rdfs:label "numeric facet"@en ;
+    skos:definition "The fundamental facet that records whether a value space is numeric."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "4.2" .
+
+xsddt:LengthFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:ConstrainingFacet ;
+    rdfs:label "length facet"@en ;
+    skos:definition "A constraining facet that fixes the number of units in a value."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A constraint, not a quality."@en ;
+    cov:clauseNumber "4.3" .
+
+xsddt:MinLengthFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:ConstrainingFacet ;
+    rdfs:label "minLength facet"@en ;
+    skos:definition "A constraining facet that sets a minimum number of units."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A constraint, not a quality."@en ;
+    cov:clauseNumber "4.3" .
+
+xsddt:MaxLengthFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:ConstrainingFacet ;
+    rdfs:label "maxLength facet"@en ;
+    skos:definition "A constraining facet that sets a maximum number of units."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A constraint, not a quality."@en ;
+    cov:clauseNumber "4.3" .
+
+xsddt:PatternFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:ConstrainingFacet ;
+    rdfs:label "pattern facet"@en ;
+    skos:definition "A constraining facet that requires a lexical form to match a regular expression. The regular-expression language is recorded, not axiomatized."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A constraint, not a quality."@en ;
+    cov:clauseNumber "4.3" .
+
+xsddt:EnumerationFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:ConstrainingFacet ;
+    rdfs:label "enumeration facet"@en ;
+    skos:definition "A constraining facet that restricts a value space to a listed set of values."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A constraint, not a quality."@en ;
+    cov:clauseNumber "4.3" .
+
+xsddt:WhiteSpaceFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:ConstrainingFacet ;
+    rdfs:label "whiteSpace facet"@en ;
+    skos:definition "A constraining facet that selects preserve, replace, or collapse processing of whitespace."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A constraint, not a quality."@en ;
+    cov:clauseNumber "4.3" .
+
+xsddt:MaxInclusiveFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:ConstrainingFacet ;
+    rdfs:label "maxInclusive facet"@en ;
+    skos:definition "A constraining facet that sets an inclusive upper bound."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A constraint, not a quality."@en ;
+    cov:clauseNumber "4.3" .
+
+xsddt:MaxExclusiveFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:ConstrainingFacet ;
+    rdfs:label "maxExclusive facet"@en ;
+    skos:definition "A constraining facet that sets an exclusive upper bound."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A constraint, not a quality."@en ;
+    cov:clauseNumber "4.3" .
+
+xsddt:MinExclusiveFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:ConstrainingFacet ;
+    rdfs:label "minExclusive facet"@en ;
+    skos:definition "A constraining facet that sets an exclusive lower bound."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A constraint, not a quality."@en ;
+    cov:clauseNumber "4.3" .
+
+xsddt:MinInclusiveFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:ConstrainingFacet ;
+    rdfs:label "minInclusive facet"@en ;
+    skos:definition "A constraining facet that sets an inclusive lower bound."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A constraint, not a quality."@en ;
+    cov:clauseNumber "4.3" .
+
+xsddt:TotalDigitsFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:ConstrainingFacet ;
+    rdfs:label "totalDigits facet"@en ;
+    skos:definition "A constraining facet that limits the number of significant digits. The numeric bound is a limit, not an OWL enumeration."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A constraint, not a quality."@en ;
+    cov:clauseNumber "4.3" .
+
+xsddt:FractionDigitsFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:ConstrainingFacet ;
+    rdfs:label "fractionDigits facet"@en ;
+    skos:definition "A constraining facet that limits the number of fractional digits."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A constraint, not a quality."@en ;
+    cov:clauseNumber "4.3" .
+
+xsddt:AssertionFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:ConstrainingFacet ;
+    rdfs:label "assertions facet"@en ;
+    skos:definition "A constraining facet that carries an XPath 2.0 assertion. Evaluating the assertion uses the XDM representation of the value. That evaluation is recorded. This class is not an XDM class."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A constraint, not a quality."@en ;
+    cov:clauseNumber "4.3" .
+
+xsddt:ExplicitTimezoneFacet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:ConstrainingFacet ;
+    rdfs:label "explicitTimezone facet"@en ;
+    skos:definition "A constraining facet that requires, prohibits, or leaves optional an explicit timezone."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A constraint, not a quality."@en ;
+    cov:clauseNumber "4.3" .
+

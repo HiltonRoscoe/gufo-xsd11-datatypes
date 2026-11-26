@@ -1,0 +1,17 @@
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Examples live in ontology/values-abox.ttl. This file stays free of domain individuals.
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xsddt#> ,
+            <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XSD 1.1 Part 2 Datatypes spine examples"@en ;
+    rdfs:comment """Imports the spine. Domain examples are in ontology/values-abox.ttl."""@en .

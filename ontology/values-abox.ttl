@@ -1,0 +1,104 @@
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#values-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xsddt#values> ,
+            <https://hiltonroscoe.com/ns/gufo/xsddt#builtins> ,
+            <https://hiltonroscoe.com/ns/gufo/xsddt#facets> ,
+            <https://hiltonroscoe.com/ns/gufo/xsddt#conformance> ,
+            <http://purl.org/nemo/gufo#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XSD 1.1 Part 2 examples"@en ;
+    rdfs:comment """Examples for the value decision, a non-URI QName, a year-zero date, and an XML 1.0-based assessment."""@en .
+
+xsddt:thisRecommendation a xsddt:Xsd11DatatypesRecommendation ;
+    rdfs:label "XSD 1.1 Part 2: Datatypes, 5 April 2012"@en ;
+    markup:defines xsddt:thisLanguage .
+
+xsddt:thisLanguage a xsddt:Xsd11DatatypesLanguage ;
+    rdfs:label "XSD 1.1 datatype language"@en .
+
+xsddt:xml10CharacterRules a xsddt:Xml10CharacterRules ;
+    rdfs:label "XML 1.0 character rules"@en ;
+    owl:differentFrom xsddt:xml11CharacterRules .
+
+xsddt:xml11CharacterRules a xsddt:Xml11CharacterRules ;
+    rdfs:label "XML 1.1 character rules"@en .
+
+xsddt:xml10Definitions a xsddt:Xml10BasedDefinitions ;
+    rdfs:label "XML 1.0-based datatype definitions"@en ;
+    owl:differentFrom xsddt:xml11Definitions .
+
+xsddt:xml11Definitions a xsddt:Xml11BasedDefinitions ;
+    rdfs:label "XML 1.1-based datatype definitions"@en .
+
+xsddt:sampleString a xsddt:string ;
+    rdfs:label "sample string value"@en .
+
+xsddt:sampleLiteral a xsddt:Literal ;
+    rdfs:label "sample literal"@en ;
+    xsddt:denotes xsddt:sampleString .
+
+xsddt:sampleInteger a xsddt:integer ;
+    rdfs:label "sample integer"@en .
+
+xsddt:sampleNmToken a xsddt:NMTOKEN ;
+    rdfs:label "sample NMTOKEN"@en .
+
+xsddt:sampleNmtokens a xsddt:NMTOKENS ;
+    rdfs:label "sample NMTOKENS"@en ;
+    xsddt:hasItem xsddt:sampleNmToken .
+
+xsddt:sampleNonUriNamespace a xsddt:NonUriIriNamespaceName ;
+    rdfs:label "sample non-URI IRI namespace name"@en .
+
+xsddt:sampleLocalName a xsddt:LocalNameValue ;
+    rdfs:label "sample local name"@en .
+
+xsddt:sampleQName a xsddt:QName ;
+    rdfs:label "sample QName"@en ;
+    xsddt:namespaceNameValue xsddt:sampleNonUriNamespace ;
+    xsddt:localNameValue xsddt:sampleLocalName .
+
+xsddt:sampleYearZero a xsddt:YearZeroDate ;
+    rdfs:label "sample year-zero date"@en .
+
+xsddt:sampleUnion a owl:Class , owl:NamedIndividual , gufo:Type , gufo:AbstractIndividualType ,
+        xsddt:UnionDatatype , xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:SimpleValue , xsddt:anySimpleType ;
+    xsddt:baseType xsddt:anySimpleType ;
+    xsddt:hasVariety xsddt:unionVariety ;
+    xsddt:memberType xsddt:string , xsddt:decimal ;
+    rdfs:label "sample union"@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. A user-derived union of string and decimal. Members are not special datatypes."@en .
+
+xsddt:sampleSimpleType a xsddt:SimpleTypeDefinition ;
+    rdfs:label "sample simple type definition"@en ;
+    xsddt:describesDatatype xsddt:string .
+
+xsddt:sampleElement a xsddt:SimpleTypeElement ;
+    rdfs:label "sample simple type element"@en ;
+    xsddt:usesCharacterRules xsddt:xml10CharacterRules ;
+    xsddt:spells xsddt:sampleSimpleType .
+
+xsddt:sampleProcessor a xsddt:DatatypeProcessor ;
+    rdfs:label "sample datatype processor"@en .
+
+xsddt:sampleAssessment a xsddt:Assessment ;
+    rdfs:label "sample assessment"@en ;
+    xsddt:performedBy xsddt:sampleProcessor ;
+    xsddt:usesDatatypeDefinitions xsddt:xml10Definitions .
+
+xsddt:sampleConstraint a xsddt:DatatypeConstraint ;
+    rdfs:label "sample datatype constraint"@en .
+
+xsddt:sampleInvalid a xsddt:DatatypeInvalidity ;
+    rdfs:label "sample datatype invalidity"@en ;
+    markup:violates xsddt:sampleConstraint .

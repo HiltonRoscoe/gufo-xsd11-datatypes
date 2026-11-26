@@ -1,0 +1,520 @@
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Built-in datatypes. The value decision is in ontology/values.ttl.
+# This module declares no XDM class and imports no XDM ontology.
+# Each primitive and each ordinary atomic datatype is a gufo:Type and a
+# subclass of AtomicValue. Each list datatype is a subclass of ListValue.
+# float and double name IEEE 754-2008 value spaces; the construction is recorded.
+# date and time name the ISO 8601 seven-property model; the construction is recorded.
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#builtins> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xsddt#values> ,
+            <http://purl.org/nemo/gufo#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XSD 1.1 Part 2 built-in datatypes"@en ;
+    rdfs:comment """Primitive, ordinary, and list built-in datatypes of XSD 1.1 Part 2. No XDM class."""@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( xsddt:string xsddt:boolean xsddt:decimal xsddt:float xsddt:double xsddt:duration xsddt:dateTime xsddt:time xsddt:date xsddt:gYearMonth xsddt:gYear xsddt:gMonthDay xsddt:gDay xsddt:gMonth xsddt:hexBinary xsddt:base64Binary xsddt:anyURI xsddt:QName ) .
+
+xsddt:negativeInteger owl:disjointWith xsddt:nonNegativeInteger .
+xsddt:positiveInteger owl:disjointWith xsddt:nonPositiveInteger .
+xsddt:yearMonthDuration owl:disjointWith xsddt:dayTimeDuration .
+
+xsddt:string a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:PrimitiveDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:anyAtomicType ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderFalse ;
+    xsddt:hasWhiteSpace xsddt:preserve ;
+    rdfs:label "string"@en ;
+    skos:definition "The primitive datatype of character strings, with no whitespace replacement."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.3" .
+xsddt:boolean a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:PrimitiveDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:anyAtomicType ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderFalse ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "boolean"@en ;
+    skos:definition "The primitive datatype whose values are the two truth values."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.3" .
+xsddt:decimal a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:PrimitiveDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:anyAtomicType ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderTotal ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "decimal"@en ;
+    skos:definition "The primitive datatype of decimal numbers of arbitrary precision."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.3" .
+xsddt:float a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:PrimitiveDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:anyAtomicType ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderPartial ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "float"@en ;
+    skos:definition "The primitive datatype of IEEE 754-2008 binary32 values, including NaN and the infinities. The numeric construction stays recorded."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.3" .
+xsddt:double a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:PrimitiveDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:anyAtomicType ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderPartial ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "double"@en ;
+    skos:definition "The primitive datatype of IEEE 754-2008 binary64 values, including NaN and the infinities. The numeric construction stays recorded."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.3" .
+xsddt:duration a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:PrimitiveDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:anyAtomicType ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderPartial ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "duration"@en ;
+    skos:definition "The primitive datatype of durations with year, month, day, hour, minute, and second components. Ordering is partial."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.3" .
+xsddt:dateTime a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:PrimitiveDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:anyAtomicType ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderPartial ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "dateTime"@en ;
+    skos:definition "The primitive datatype of date and time values with an optional timezone. The seven-property construction stays recorded."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.3" .
+xsddt:time a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:PrimitiveDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:anyAtomicType ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderPartial ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "time"@en ;
+    skos:definition "The primitive datatype of time-of-day values with an optional timezone."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.3" .
+xsddt:date a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:PrimitiveDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:anyAtomicType ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderPartial ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "date"@en ;
+    skos:definition "The primitive datatype of calendar dates with an optional timezone. Year zero is included."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.3" .
+xsddt:gYearMonth a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:PrimitiveDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:anyAtomicType ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderPartial ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "gYearMonth"@en ;
+    skos:definition "The primitive datatype of a year and a month, with an optional timezone."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.3" .
+xsddt:gYear a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:PrimitiveDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:anyAtomicType ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderPartial ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "gYear"@en ;
+    skos:definition "The primitive datatype of a year, with an optional timezone."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.3" .
+xsddt:gMonthDay a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:PrimitiveDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:anyAtomicType ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderPartial ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "gMonthDay"@en ;
+    skos:definition "The primitive datatype of a month and a day, with an optional timezone."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.3" .
+xsddt:gDay a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:PrimitiveDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:anyAtomicType ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderPartial ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "gDay"@en ;
+    skos:definition "The primitive datatype of a day of the month, with an optional timezone."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.3" .
+xsddt:gMonth a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:PrimitiveDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:anyAtomicType ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderPartial ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "gMonth"@en ;
+    skos:definition "The primitive datatype of a month, with an optional timezone."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.3" .
+xsddt:hexBinary a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:PrimitiveDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:anyAtomicType ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderFalse ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "hexBinary"@en ;
+    skos:definition "The primitive datatype of binary octets written in hexadecimal."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.3" .
+xsddt:base64Binary a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:PrimitiveDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:anyAtomicType ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderFalse ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "base64Binary"@en ;
+    skos:definition "The primitive datatype of binary octets written in base64. The alphabet is the one in RFC 3548."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.3" .
+xsddt:anyURI a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:PrimitiveDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:anyAtomicType ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderFalse ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "anyURI"@en ;
+    skos:definition "The primitive datatype of IRIs. The character grammar is not re-axiomatized here."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.3" .
+xsddt:QName a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:PrimitiveDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:anyAtomicType ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderFalse ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "QName"@en ;
+    skos:definition "The primitive datatype of qualified names. The lexical mapping depends on namespace context, so there is no canonical mapping. A value may use a URI namespace name or, under the 1.1-based definitions, a non-URI IRI."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.3" .
+xsddt:NOTATION a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:PrimitiveDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:anyAtomicType, xsddt:QName ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderFalse ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "NOTATION"@en ;
+    skos:definition "The primitive datatype whose values are QNames of notations declared in the current schema. Its derivation base is anyAtomicType. Its value space is a subset of QName. The lexical mapping depends on namespace context."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.3" .
+
+xsddt:QName rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xsddt:namespaceNameValue ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xsddt:NamespaceSlot
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty xsddt:localNameValue ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xsddt:LocalNameValue
+    ] .
+
+xsddt:normalizedString a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:string ;
+    xsddt:baseType xsddt:string ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderFalse ;
+    xsddt:hasWhiteSpace xsddt:replace ;
+    rdfs:label "normalizedString"@en ;
+    skos:definition "An ordinary atomic datatype derived from string by replacing each tab, line feed, and carriage return with a space."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:token a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:normalizedString ;
+    xsddt:baseType xsddt:normalizedString ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderFalse ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "token"@en ;
+    skos:definition "An ordinary atomic datatype derived from normalizedString by collapsing whitespace and trimming the ends."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:language a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:token ;
+    xsddt:baseType xsddt:token ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderFalse ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "language"@en ;
+    skos:definition "An ordinary atomic datatype derived from token whose lexical forms are language tags. The tag grammar is BCP 47, cited and not re-axiomatized."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:NMTOKEN a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:token ;
+    xsddt:baseType xsddt:token ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderFalse ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "NMTOKEN"@en ;
+    skos:definition "An ordinary atomic datatype derived from token whose values are XML name tokens."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:Name a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:token ;
+    xsddt:baseType xsddt:token ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderFalse ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "Name"@en ;
+    skos:definition "An ordinary atomic datatype derived from token whose values are XML names."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:NCName a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:Name ;
+    xsddt:baseType xsddt:Name ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderFalse ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "NCName"@en ;
+    skos:definition "An ordinary atomic datatype derived from Name whose values contain no colon."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:ID a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:NCName ;
+    xsddt:baseType xsddt:NCName ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderFalse ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "ID"@en ;
+    skos:definition "An ordinary atomic datatype derived from NCName. It is not disjoint with IDREF or ENTITY."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:IDREF a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:NCName ;
+    xsddt:baseType xsddt:NCName ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderFalse ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "IDREF"@en ;
+    skos:definition "An ordinary atomic datatype derived from NCName. It is not disjoint with ID or ENTITY."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:ENTITY a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:NCName ;
+    xsddt:baseType xsddt:NCName ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderFalse ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "ENTITY"@en ;
+    skos:definition "An ordinary atomic datatype derived from NCName. It is not disjoint with ID or IDREF."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:integer a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:decimal ;
+    xsddt:baseType xsddt:decimal ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderTotal ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "integer"@en ;
+    skos:definition "An ordinary atomic datatype derived from decimal whose values have no fractional part."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:nonPositiveInteger a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:integer ;
+    xsddt:baseType xsddt:integer ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderTotal ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "nonPositiveInteger"@en ;
+    skos:definition "An ordinary atomic datatype derived from integer whose values are less than or equal to zero. Zero is also a non-negative integer."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:negativeInteger a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:nonPositiveInteger ;
+    xsddt:baseType xsddt:nonPositiveInteger ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderTotal ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "negativeInteger"@en ;
+    skos:definition "An ordinary atomic datatype derived from nonPositiveInteger whose values are less than zero."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:long a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:integer ;
+    xsddt:baseType xsddt:integer ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderTotal ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "long"@en ;
+    skos:definition "An ordinary atomic datatype derived from integer. The closed 64-bit range is a numeric limit and is not a separate class."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:int a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:long ;
+    xsddt:baseType xsddt:long ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderTotal ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "int"@en ;
+    skos:definition "An ordinary atomic datatype derived from long. The closed 32-bit range is a numeric limit and is not a separate class."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:short a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:int ;
+    xsddt:baseType xsddt:int ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderTotal ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "short"@en ;
+    skos:definition "An ordinary atomic datatype derived from int. The closed 16-bit range is a numeric limit and is not a separate class."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:byte a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:short ;
+    xsddt:baseType xsddt:short ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderTotal ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "byte"@en ;
+    skos:definition "An ordinary atomic datatype derived from short. The closed 8-bit range is a numeric limit and is not a separate class."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:nonNegativeInteger a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:integer ;
+    xsddt:baseType xsddt:integer ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderTotal ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "nonNegativeInteger"@en ;
+    skos:definition "An ordinary atomic datatype derived from integer whose values are greater than or equal to zero. Zero is also a non-positive integer."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:unsignedLong a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:nonNegativeInteger ;
+    xsddt:baseType xsddt:nonNegativeInteger ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderTotal ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "unsignedLong"@en ;
+    skos:definition "An ordinary atomic datatype derived from nonNegativeInteger. The closed unsigned 64-bit range is a numeric limit."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:unsignedInt a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:unsignedLong ;
+    xsddt:baseType xsddt:unsignedLong ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderTotal ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "unsignedInt"@en ;
+    skos:definition "An ordinary atomic datatype derived from unsignedLong. The closed unsigned 32-bit range is a numeric limit."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:unsignedShort a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:unsignedInt ;
+    xsddt:baseType xsddt:unsignedInt ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderTotal ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "unsignedShort"@en ;
+    skos:definition "An ordinary atomic datatype derived from unsignedInt. The closed unsigned 16-bit range is a numeric limit."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:unsignedByte a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:unsignedShort ;
+    xsddt:baseType xsddt:unsignedShort ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderTotal ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "unsignedByte"@en ;
+    skos:definition "An ordinary atomic datatype derived from unsignedShort. The closed unsigned 8-bit range is a numeric limit."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:positiveInteger a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:nonNegativeInteger ;
+    xsddt:baseType xsddt:nonNegativeInteger ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderTotal ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "positiveInteger"@en ;
+    skos:definition "An ordinary atomic datatype derived from nonNegativeInteger whose values are greater than zero."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:yearMonthDuration a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:duration ;
+    xsddt:baseType xsddt:duration ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderPartial ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "yearMonthDuration"@en ;
+    skos:definition "An ordinary atomic datatype derived from duration whose day, hour, minute, and second components are zero. Ordering stays partial."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:dayTimeDuration a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:duration ;
+    xsddt:baseType xsddt:duration ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderPartial ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "dayTimeDuration"@en ;
+    skos:definition "An ordinary atomic datatype derived from duration whose year and month components are zero. Ordering stays partial."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:dateTimeStamp a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:AtomicDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:AtomicValue, xsddt:dateTime ;
+    xsddt:baseType xsddt:dateTime ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    xsddt:hasOrder xsddt:orderPartial ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "dateTimeStamp"@en ;
+    skos:definition "An ordinary atomic datatype derived from dateTime whose timezone is present."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:NMTOKENS a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:ListDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:ListValue, xsddt:anySimpleType ;
+    xsddt:baseType xsddt:anySimpleType ;
+    xsddt:itemType xsddt:NMTOKEN ;
+    xsddt:hasVariety xsddt:listVariety ;
+    xsddt:hasOrder xsddt:orderFalse ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "NMTOKENS"@en ;
+    skos:definition "An ordinary list datatype whose item type is NMTOKEN. The base type is anySimpleType."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:IDREFS a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:ListDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:ListValue, xsddt:anySimpleType ;
+    xsddt:baseType xsddt:anySimpleType ;
+    xsddt:itemType xsddt:IDREF ;
+    xsddt:hasVariety xsddt:listVariety ;
+    xsddt:hasOrder xsddt:orderFalse ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "IDREFS"@en ;
+    skos:definition "An ordinary list datatype whose item type is IDREF. The base type is anySimpleType."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .
+xsddt:ENTITIES a owl:Class , owl:NamedIndividual , gufo:Type, gufo:AbstractIndividualType, xsddt:ListDatatype, xsddt:OrdinaryDatatype ;
+    rdfs:subClassOf xsddt:ListValue, xsddt:anySimpleType ;
+    xsddt:baseType xsddt:anySimpleType ;
+    xsddt:itemType xsddt:ENTITY ;
+    xsddt:hasVariety xsddt:listVariety ;
+    xsddt:hasOrder xsddt:orderFalse ;
+    xsddt:hasWhiteSpace xsddt:collapse ;
+    rdfs:label "ENTITIES"@en ;
+    skos:definition "An ordinary list datatype whose item type is ENTITY. The base type is anySimpleType."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The class classifies values. The individual is the datatype."@en ;
+    cov:clauseNumber "3.4" .

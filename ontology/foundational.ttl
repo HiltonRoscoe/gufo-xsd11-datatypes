@@ -1,0 +1,64 @@
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference row, before any axiom.
+# This Recommendation is W3C XML Schema Definition Language (XSD) 1.1 Part 2:
+# Datatypes, W3C Recommendation 5 April 2012.
+# VALUE DECISION is written in ontology/values.ttl, before any datatype class
+# and before any XDM class. A datatype that classifies values is a gufo:Type.
+# An atomic value is an abstract individual. No XDM class is declared.
+# The owner https://hiltonroscoe.com/ns/gufo/xdm# has no repository.
+# IEEE 754-2008 and ISO 8601 value-space constructions stay recorded.
+# XSD 1.0 is an earlier edition, cited in ontology/references.ttl and not imported.
+# Section 1.3 makes the XML 1.0 and XML 1.1 datatype definitions
+# implementation-defined, and the bibliographic entries allow a later edition.
+# The text does not say that one modeled edition's axioms hold for every
+# edition this Recommendation allows. Those four ontologies are cited and
+# aligned. This spine does not import them.
+#   https://hiltonroscoe.com/ns/gufo/xml11#documents
+#       models XML 1.1 (Second Edition), 16 August 2006.
+#   https://hiltonroscoe.com/ns/gufo/xml#
+#       models XML 1.0 Fifth Edition, 26 November 2008.
+#   https://hiltonroscoe.com/ns/gufo/xmlns11#
+#       models Namespaces in XML 1.1 (Second Edition), 16 August 2006.
+#   https://hiltonroscoe.com/ns/gufo/xmlns#
+#       models Namespaces in XML 1.0 Third Edition, 8 December 2009.
+# This spine imports gUFO and markup only.
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XSD 1.1 Part 2 Datatypes spine"@en ;
+    rdfs:comment """
+        Spine of W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes,
+        W3C Recommendation 5 April 2012.
+        gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared in this file.
+        The value decision is in ontology/values.ttl, before any datatype class
+        and before any XDM class. A datatype that classifies values is a gufo:Type.
+        An atomic value is an abstract individual. No XDM class is declared.
+        XML 1.0, XML 1.1, Namespaces in XML 1.0, and Namespaces in XML 1.1 are
+        citations plus markup:alignsWith. Section 1.3 leaves the edition choice
+        implementation-defined. XSD 1.0 is an earlier edition and is not imported.
+        IEEE 754-2008 and ISO 8601 stay recorded.
+        Do not paste specification text.
+        xsddt:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+xsddt:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
+
+skos:definition a owl:AnnotationProperty .

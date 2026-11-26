@@ -1,0 +1,127 @@
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#coverage> a owl:Ontology ;
+    dc:title "gUFO-XSD 1.1 Part 2 clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+xsddt:Coverage-1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsddt:Xsd11DatatypesRecommendation ;
+    rdfs:label "1.1 coverage"@en .
+
+xsddt:Coverage-1_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsddt:XmlEditionDefinitions ;
+    rdfs:label "1.3 coverage"@en .
+
+xsddt:Coverage-2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsddt:Datatype ;
+    rdfs:label "2.1 coverage"@en .
+
+xsddt:Coverage-2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsddt:AtomicValue ;
+    rdfs:label "2.2 coverage"@en .
+
+xsddt:Coverage-2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsddt:Literal ;
+    rdfs:label "2.3 coverage"@en .
+
+xsddt:Coverage-2_4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsddt:AtomicDatatype ;
+    rdfs:label "2.4.1 coverage"@en .
+
+xsddt:Coverage-3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsddt:anyAtomicType ;
+    rdfs:label "3.2 coverage"@en .
+
+xsddt:Coverage-3_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsddt:string ;
+    rdfs:label "3.3 coverage"@en .
+
+xsddt:Coverage-3_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsddt:integer ;
+    rdfs:label "3.4 coverage"@en .
+
+xsddt:Coverage-4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsddt:SimpleTypeDefinition ;
+    rdfs:label "4.1 coverage"@en .
+
+xsddt:Coverage-4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsddt:FundamentalFacet ;
+    rdfs:label "4.2 coverage"@en .
+
+xsddt:Coverage-4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsddt:ConstrainingFacet ;
+    rdfs:label "4.3 coverage"@en .
+
+xsddt:Coverage-4_3_13 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.13" ;
+    cov:status "recorded" ;
+    cov:addressedBy xsddt:AssertionFacet ;
+    cov:nonAxiomatizationRationale "Evaluating an assertion uses an XPath 2.0 expression and an XDM representation of the value. No ontology models XPath 2.0 Second Edition of 14 December 2010. The owner https://hiltonroscoe.com/ns/gufo/xdm# has no repository. This ontology does not import that IRI and does not declare a class in that namespace. The assertions facet remains a constraint." ;
+    rdfs:label "4.3.13 coverage"@en .
+
+xsddt:Coverage-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsddt:DatatypeProcessor ;
+    rdfs:label "5 coverage"@en .
+
+xsddt:Coverage-5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4" ;
+    cov:status "not-applicable" ;
+    rdfs:label "5.4 coverage"@en .
+
+xsddt:Coverage-D_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.1" ;
+    cov:status "recorded" ;
+    cov:addressedBy xsddt:float ;
+    cov:nonAxiomatizationRationale "The float and double value spaces are the IEEE 754-2008 binary formats, including NaN and the infinities. IEEE 754-2008 has no local text, so those tables and the arithmetic are not OWL axioms. The datatype classes and their ordered facet remain." ;
+    rdfs:label "D.1 coverage"@en .
+
+xsddt:Coverage-D_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.2" ;
+    cov:status "recorded" ;
+    cov:addressedBy xsddt:date ;
+    cov:nonAxiomatizationRationale "The seven-property model of date and time values depends on ISO 8601, which has no local text. The property arithmetic and the lexical mappings are not OWL axioms. The datatype classes remain." ;
+    rdfs:label "D.2 coverage"@en .
+
+xsddt:Coverage-E a cov:ClauseCoverage ;
+    cov:clauseNumber "E" ;
+    cov:status "recorded" ;
+    cov:addressedBy xsddt:Datatype ;
+    cov:nonAxiomatizationRationale "The functions in the appendix are arithmetic and calendar calculations. They are not OWL axioms. IEEE 754-2008 and ISO 8601 have no local text. The owner https://hiltonroscoe.com/ns/gufo/xpath-functions# has no repository. This ontology does not import that IRI and does not declare those functions." ;
+    rdfs:label "E coverage"@en .
+
+xsddt:Coverage-G a cov:ClauseCoverage ;
+    cov:clauseNumber "G" ;
+    cov:status "recorded" ;
+    cov:addressedBy xsddt:PatternFacet ;
+    cov:nonAxiomatizationRationale "The regular-expression language matches character classes from the Unicode character database. The cited database edition is implementation-defined, and a character-class match is not an OWL 2 DL axiom. The pattern facet remains a constraint." ;
+    rdfs:label "G coverage"@en .

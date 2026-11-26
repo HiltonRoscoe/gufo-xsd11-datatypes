@@ -1,0 +1,125 @@
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+
+# Citation-record module. Imports the citation vocabulary. Does not import
+# https://hiltonroscoe.com/ns/gufo/xml11# , https://hiltonroscoe.com/ns/gufo/xml# ,
+# https://hiltonroscoe.com/ns/gufo/xmlns11# , https://hiltonroscoe.com/ns/gufo/xmlns# ,
+# https://hiltonroscoe.com/ns/gufo/xdm# , https://hiltonroscoe.com/ns/gufo/xpath-functions# ,
+# or https://hiltonroscoe.com/ns/gufo/serialization# .
+# Cited edition strings differ from modeled edition strings because section 1.3
+# allows both XML editions and the bibliographic entries allow a later edition.
+# A reasoned spine does not import this vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ,
+            <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XSD 1.1 Part 2 citation records"@en ;
+    rdfs:comment """Edition strings for documents incorporated by reference. No classes of those documents are declared here."""@en .
+
+cit:citedEdition a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:modeledEdition a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:modeledBy a owl:ObjectProperty .
+
+xsddt:xml11Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML 1.1"@en ;
+    cit:citedEdition "XML 1.1 (Second Edition), 16 August 2006, or any later edition, implementation-defined; section 1.3 also allows the XML 1.0 datatype definitions" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml11#documents> ;
+    rdfs:comment "Section 1.3 leaves the 1.0 and 1.1 datatype definitions implementation-defined. The modeled ontology is the Second Edition only. No import."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml11#documents> a owl:NamedIndividual ;
+    cit:modeledEdition "XML 1.1 (Second Edition), 16 August 2006" .
+xsddt:xml10Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML 1.0"@en ;
+    cit:citedEdition "XML 1.0 (Fifth Edition), 26 November 2008, or any later edition, implementation-defined; section 1.3 also allows the XML 1.1 datatype definitions" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "The modeled ontology is the Fifth Edition of 26 November 2008. Section 1.3 also allows the 1.1 definitions. No import."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> a owl:NamedIndividual ;
+    cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+xsddt:xmlns11Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.1"@en ;
+    cit:citedEdition "Namespaces in XML 1.1 (Second Edition), 16 August 2006, or any later edition, implementation-defined; section 1.3 also allows the Namespaces in XML 1.0 definitions" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns11#> ;
+    rdfs:comment "The modeled ontology is the Second Edition of 16 August 2006. Section 1.3 also allows the 1.0 definitions. No import."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#> a owl:NamedIndividual ;
+    cit:modeledEdition "Namespaces in XML 1.1 (Second Edition), 16 August 2006" .
+xsddt:xmlns10Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.0"@en ;
+    cit:citedEdition "Namespaces in XML 1.0 (Third Edition), 8 December 2009, or any later edition, implementation-defined; section 1.3 also allows the Namespaces in XML 1.1 definitions" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "The modeled ontology is the Third Edition of 8 December 2009. Section 1.3 also allows the 1.1 definitions. No import."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> a owl:NamedIndividual ;
+    cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" .
+xsddt:xsd10Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 2: Datatypes Second Edition"@en ;
+    cit:citedEdition "XML Schema Part 2: Datatypes Second Edition, 28 October 2004" ;
+    rdfs:comment "Earlier edition of this specification. Year zero was excluded. Cited and not imported. No ontology is modeledBy this record."@en .
+xsddt:ieee754 a markup:ReferencedPublication ;
+    rdfs:label "IEEE 754-2008"@en ;
+    cit:citedEdition "IEEE 754-2008, 29 August 2008" ;
+    rdfs:comment "Normative reference for the float and double value spaces. No local text, so the construction is recorded and not axiomatized."@en .
+xsddt:iso8601_1988 a markup:ReferencedPublication ;
+    rdfs:label "ISO 8601:1988"@en ;
+    cit:citedEdition "ISO 8601, 1988-06-15" ;
+    rdfs:comment "Non-normative reference for the date and time value space. No local text, so the seven-property model is recorded."@en .
+xsddt:iso8601_2000 a markup:ReferencedPublication ;
+    rdfs:label "ISO 8601:2000"@en ;
+    cit:citedEdition "ISO 8601:2000 Second Edition, 2000-12-15" ;
+    rdfs:comment "Non-normative reference for the date and time value space. No local text, so the construction is recorded."@en .
+xsddt:rfc3548 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3548"@en ;
+    cit:citedEdition "RFC 3548, July 2003" ;
+    rdfs:comment "Base16, Base32, and Base64 alphabets cited for binary lexical forms. No ontology."@en .
+xsddt:unicode31 a markup:ReferencedPublication ;
+    rdfs:label "Unicode Character Database 3.1.0"@en ;
+    cit:citedEdition "Unicode Character Database 3.1.0, 2001-02-28, or any later edition, implementation-defined" ;
+    rdfs:comment "Cited for regular-expression character classes. The edition is implementation-defined. No local text."@en .
+xsddt:xpath20 a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XPath 2.0"@en ;
+    cit:citedEdition "XML Path Language (XPath) 2.0 (Second Edition), 14 December 2010" ;
+    rdfs:comment "Used by the assertions facet. No ontology. The assertion class remains a constraint. Evaluation is recorded."@en .
+xsddt:xpathFunctions a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XPath and XQuery Functions and Operators"@en ;
+    cit:citedEdition "XQuery 1.0 and XPath 2.0 Functions and Operators (Second Edition), 14 December 2010" ;
+    rdfs:comment "Cited for function definitions. The owner https://hiltonroscoe.com/ns/gufo/xpath-functions# has no repository. This module does not import that IRI and does not declare those functions."@en .
+xsddt:xpathDataModel a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XQuery 1.0 and XPath 2.0 Data Model"@en ;
+    cit:citedEdition "XQuery 1.0 and XPath 2.0 Data Model (XDM) (Second Edition), 14 December 2010" ;
+    rdfs:comment "The assertions facet uses an XDM representation of a value. The owner https://hiltonroscoe.com/ns/gufo/xdm# has no repository. This module does not import that IRI and does not declare a class in that namespace. The value decision of this ontology is not an XDM class."@en .
+xsddt:xsd11Structures a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XSD 1.1 Part 1: Structures"@en ;
+    cit:citedEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, 5 April 2012" ;
+    rdfs:comment "Same-day Recommendation for schema components. No ontology is imported."@en .
+xsddt:rfc3986 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3986"@en ;
+    cit:citedEdition "RFC 3986, January 2005" ;
+    rdfs:comment "URI syntax cited for anyURI and namespace names. No second URI class is declared."@en .
+xsddt:rfc3987 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3987"@en ;
+    cit:citedEdition "RFC 3987, January 2005" ;
+    rdfs:comment "IRI syntax cited for anyURI. No second IRI class is declared."@en .
+xsddt:bcp47 a markup:ReferencedPublication ;
+    rdfs:label "BCP 47"@en ;
+    cit:citedEdition "BCP 47" ;
+    rdfs:comment "Language-tag grammar cited by the language datatype. The datatype class remains. The tag grammar is not re-axiomatized."@en .
+xsddt:leiri a markup:ReferencedPublication ;
+    rdfs:label "Legacy extended IRIs"@en ;
+    cit:citedEdition "Legacy extended IRIs for XML resource identification, W3C Note, 3 November 2008" ;
+    rdfs:comment "Non-normative note. Not encoded as a datatype."@en .
+xsddt:primer a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 0: Primer Second Edition"@en ;
+    cit:citedEdition "XML Schema Part 0: Primer Second Edition, 28 October 2004" ;
+    rdfs:comment "Non-normative primer of the earlier edition. Not imported."@en .

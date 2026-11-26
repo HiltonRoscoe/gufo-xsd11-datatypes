@@ -1,0 +1,227 @@
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#clauses> a owl:Ontology ;
+    dc:title "gUFO-XSD 1.1 Part 2 clause manifest"@en ;
+    rdfs:comment "Leaves of this claim. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Later productions are not leaves yet."@en .
+
+xsddt:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "1 Introduction"@en .
+
+xsddt:Clause-1_1 a cov:Clause ;
+    cov:parentClause xsddt:Clause-1 ;
+    cov:clauseNumber "1.1" ;
+    cov:clauseTitle "Introduction to version 1.1"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "1.1 Introduction to version 1.1"@en .
+
+xsddt:Clause-1_3 a cov:Clause ;
+    cov:parentClause xsddt:Clause-1 ;
+    cov:clauseNumber "1.3" ;
+    cov:clauseTitle "Dependencies on other specifications"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "1.3 Dependencies on other specifications"@en .
+
+xsddt:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Datatype system"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "2 Datatype system"@en .
+
+xsddt:Clause-2_1 a cov:Clause ;
+    cov:parentClause xsddt:Clause-2 ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseTitle "Datatype"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "2.1 Datatype"@en .
+
+xsddt:Clause-2_2 a cov:Clause ;
+    cov:parentClause xsddt:Clause-2 ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "Value space"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2 Value space"@en .
+
+xsddt:Clause-2_3 a cov:Clause ;
+    cov:parentClause xsddt:Clause-2 ;
+    cov:clauseNumber "2.3" ;
+    cov:clauseTitle "The Lexical Space and Lexical Mapping"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "2.3 Lexical space"@en .
+
+xsddt:Clause-2_4 a cov:Clause ;
+    cov:parentClause xsddt:Clause-2 ;
+    cov:clauseNumber "2.4" ;
+    cov:clauseTitle "Datatype Distinctions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "2.4 Datatype dichotomies"@en .
+
+xsddt:Clause-2_4_1 a cov:Clause ;
+    cov:parentClause xsddt:Clause-2_4 ;
+    cov:clauseNumber "2.4.1" ;
+    cov:clauseTitle "Atomic vs. List vs. Union Datatypes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4.1 Atomic, list, and union datatypes"@en .
+
+xsddt:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Built-in Datatypes and Their Definitions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "3 Built-in datatypes"@en .
+
+xsddt:Clause-3_2 a cov:Clause ;
+    cov:parentClause xsddt:Clause-3 ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "Special built-in datatypes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2 Special built-in datatypes"@en .
+
+xsddt:Clause-3_3 a cov:Clause ;
+    cov:parentClause xsddt:Clause-3 ;
+    cov:clauseNumber "3.3" ;
+    cov:clauseTitle "Primitive datatypes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.3 Primitive datatypes"@en .
+
+xsddt:Clause-3_4 a cov:Clause ;
+    cov:parentClause xsddt:Clause-3 ;
+    cov:clauseNumber "3.4" ;
+    cov:clauseTitle "Other built-in datatypes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4 Other built-in datatypes"@en .
+
+xsddt:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "Datatype components"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "4 Datatype components"@en .
+
+xsddt:Clause-4_1 a cov:Clause ;
+    cov:parentClause xsddt:Clause-4 ;
+    cov:clauseNumber "4.1" ;
+    cov:clauseTitle "Simple type definition"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.1 Simple type definition"@en .
+
+xsddt:Clause-4_2 a cov:Clause ;
+    cov:parentClause xsddt:Clause-4 ;
+    cov:clauseNumber "4.2" ;
+    cov:clauseTitle "Fundamental facets"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2 Fundamental facets"@en .
+
+xsddt:Clause-4_3 a cov:Clause ;
+    cov:parentClause xsddt:Clause-4 ;
+    cov:clauseNumber "4.3" ;
+    cov:clauseTitle "Constraining facets"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3 Constraining facets"@en .
+
+xsddt:Clause-4_3_13 a cov:Clause ;
+    cov:parentClause xsddt:Clause-4_3 ;
+    cov:clauseNumber "4.3.13" ;
+    cov:clauseTitle "assertions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3.13 assertions"@en .
+
+xsddt:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5 Conformance"@en .
+
+xsddt:Clause-5_4 a cov:Clause ;
+    cov:parentClause xsddt:Clause-5 ;
+    cov:clauseNumber "5.4" ;
+    cov:clauseTitle "Partial implementation of infinite datatypes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    cov:numericLimit true ;
+    rdfs:label "5.4 Partial implementation of infinite datatypes"@en .
+
+xsddt:Clause-D a cov:Clause ;
+    cov:clauseNumber "D" ;
+    cov:clauseTitle "Built-up Value Spaces"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "D Defined datatypes and lexical spaces"@en .
+
+xsddt:Clause-D_1 a cov:Clause ;
+    cov:parentClause xsddt:Clause-D ;
+    cov:clauseNumber "D.1" ;
+    cov:clauseTitle "Numerical Values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "D.1 Numerical values"@en .
+
+xsddt:Clause-D_2 a cov:Clause ;
+    cov:parentClause xsddt:Clause-D ;
+    cov:clauseNumber "D.2" ;
+    cov:clauseTitle "Date/time Values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "D.2 Date and time values"@en .
+
+xsddt:Clause-E a cov:Clause ;
+    cov:clauseNumber "E" ;
+    cov:clauseTitle "Function Definitions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "E Function definitions"@en .
+
+xsddt:Clause-G a cov:Clause ;
+    cov:clauseNumber "G" ;
+    cov:clauseTitle "Regular expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "G Regular expressions"@en .

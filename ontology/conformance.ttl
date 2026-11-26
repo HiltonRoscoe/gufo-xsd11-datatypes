@@ -1,0 +1,74 @@
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# A processor is an object and a functional complex. An assessment is an event.
+# Neither is a relator. The element is not the processor and not the assessment.
+# A literal is an abstract individual, so an invalidity does not use
+# markup:violationSubject, whose range is an endurant.
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#conformance> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xsddt#values> ,
+            <http://purl.org/nemo/gufo#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XSD 1.1 Part 2 conformance"@en ;
+    rdfs:comment """Datatype processors, assessments, and invalidity. No XDM class."""@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+xsddt:DatatypeProcessor a owl:Class , owl:NamedIndividual , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "datatype processor"@en ;
+    skos:definition "An implementation that recognizes datatypes of this Recommendation and accepts or rejects lexical forms."@en ;
+    rdfs:comment "Object, then Kind, under functional complex. A processor is a functional complex of implementation parts. It is not a relator. The element is not the processor."@en ;
+    cov:clauseNumber "5" .
+
+xsddt:ConformingProcessor a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xsddt:DatatypeProcessor ;
+    rdfs:label "conforming processor"@en ;
+    skos:definition "A datatype processor that satisfies the conformance clauses for the datatypes it claims to support."@en ;
+    rdfs:comment "Object, then SubKind. The parent kind is DatatypeProcessor."@en ;
+    cov:clauseNumber "5" .
+
+xsddt:Assessment a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "assessment"@en ;
+    skos:definition "An event in which a processor checks whether a literal denotes a value of a datatype under one XML edition's definitions."@en ;
+    rdfs:comment "Event, then EventType. The processor is an object. This event is not a relator, and the element is not the event."@en ;
+    cov:clauseNumber "5" .
+
+xsddt:performedBy a owl:ObjectProperty ;
+    rdfs:label "performed by"@en ;
+    skos:definition "Relates an assessment to the processor that performs it."@en ;
+    rdfs:domain xsddt:Assessment ;
+    rdfs:range xsddt:DatatypeProcessor ;
+    rdfs:comment "Not a relator. The assessment is the event and the processor is the object."@en .
+
+xsddt:usesDatatypeDefinitions a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "uses datatype definitions"@en ;
+    skos:definition "Relates an assessment to the one XML-edition definition set it applies. Section 1.3 leaves that choice implementation-defined."@en ;
+    rdfs:domain xsddt:Assessment ;
+    rdfs:range xsddt:XmlEditionDefinitions ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "1.3" .
+
+xsddt:DatatypeConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "datatype constraint"@en ;
+    skos:definition "A constraint that a literal is in the lexical space of a datatype and maps to a value in the value space."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "5" .
+
+xsddt:DatatypeInvalidity a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "datatype invalidity"@en ;
+    skos:definition "A situation in which a literal fails a datatype constraint."@en ;
+    rdfs:comment "Situation, then SituationType. The literal is an abstract individual, so this class does not use markup:violationSubject."@en ;
+    cov:clauseNumber "5" .

@@ -1,0 +1,292 @@
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#> .
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#values-cq> a owl:Ontology ;
+    dc:title "gUFO-XSD 1.1 Part 2 value competency questions"@en ;
+    rdfs:comment "A datatype that classifies values is a gufo:Type. An atomic value is an abstract individual. No XDM class is queried because none is declared."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-datatype-is-type> a cq:Question ;
+    cq:id "datatype-is-type" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xsddt:Datatype a gufo:Type }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-string-is-type> a cq:Question ;
+    cq:id "string-is-type" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xsddt:string a gufo:Type }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-sample-string-is-atomic> a cq:Question ;
+    cq:id "sample-string-is-atomic" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xsddt:sampleString a xsddt:AtomicValue , gufo:AbstractIndividual }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-sample-list-is-list> a cq:Question ;
+    cq:id "sample-list-is-list" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        ASK { xsddt:sampleNmtokens a xsddt:ListValue }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-qname-aligns-expanded-name> a cq:Question ;
+    cq:id "qname-aligns-expanded-name" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        PREFIX xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xsddt:QName markup:alignsWith xmlns11:ExpandedName }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-element-aligns-xml11> a cq:Question ;
+    cq:id "element-aligns-xml11" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        PREFIX xml11: <https://hiltonroscoe.com/ns/gufo/xml11#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xsddt:SimpleTypeElement markup:alignsWith xml11:Element }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-element-aligns-xml10> a cq:Question ;
+    cq:id "element-aligns-xml10" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xsddt:SimpleTypeElement markup:alignsWith xml1:Element }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-year-zero-is-date> a cq:Question ;
+    cq:id "year-zero-is-date" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        ASK { xsddt:sampleYearZero a xsddt:AtomicValue ; xsddt:hasDatatype xsddt:date }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-recommendation-defines-language> a cq:Question ;
+    cq:id "recommendation-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xsddt:thisRecommendation markup:defines xsddt:thisLanguage }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-float-is-atomic-datatype> a cq:Question ;
+    cq:id "float-is-atomic-datatype" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        ASK { xsddt:float a xsddt:AtomicDatatype }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-nmtokens-item-type> a cq:Question ;
+    cq:id "nmtokens-item-type" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        ASK { xsddt:NMTOKENS xsddt:itemType xsddt:NMTOKEN }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-assessment-uses-xml10> a cq:Question ;
+    cq:id "assessment-uses-xml10" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        ASK { xsddt:sampleAssessment xsddt:usesDatatypeDefinitions xsddt:xml10Definitions }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-assessment-is-event> a cq:Question ;
+    cq:id "assessment-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xsddt:sampleAssessment a gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-processor-is-object> a cq:Question ;
+    cq:id "processor-is-object" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xsddt:sampleProcessor a gufo:Object }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-atomic-not-list> a cq:Question ;
+    cq:id "atomic-not-list" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xsddt:AtomicValue ;
+    cq:right xsddt:ListValue .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-uri-not-non-uri> a cq:Question ;
+    cq:id "uri-not-non-uri" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xsddt:UriNamespaceName ;
+    cq:right xsddt:NonUriIriNamespaceName .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-year-zero-not-xsd10> a cq:Question ;
+    cq:id "year-zero-not-xsd10" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xsddt:YearZeroDate ;
+    cq:right xsddt:Xsd10Date .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-editions-differ> a cq:Question ;
+    cq:id "editions-differ" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xsddt:Xml10BasedDefinitions ;
+    cq:right xsddt:Xml11BasedDefinitions .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-inconsistent-list-as-atomic> a cq:Question ;
+    cq:id "inconsistent-list-as-atomic" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xsddt#probe-list-as-atomic> a owl:Ontology .
+        xsddt:ListValue rdfs:subClassOf xsddt:AtomicValue .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-inconsistent-qname-subclass> a cq:Question ;
+    cq:id "inconsistent-qname-subclass" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+        @prefix xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xsddt#probe-qname> a owl:Ontology .
+        xsddt:QNameValue rdfs:subClassOf xmlns11:ExpandedName .
+        xmlns11:ExpandedName rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty xsddt:namespaceNameValue ;
+            owl:allValuesFrom xsddt:UriNamespaceName
+        ] .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-inconsistent-element-rules> a cq:Question ;
+    cq:id "inconsistent-element-rules" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+        @prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xsddt#probe-element> a owl:Ontology .
+        xsddt:SimpleTypeElement rdfs:subClassOf xml11:Element .
+        xml11:Element rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty xsddt:usesCharacterRules ;
+            owl:hasValue xsddt:xml11CharacterRules
+        ] .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-inconsistent-xsd10-date> a cq:Question ;
+    cq:id "inconsistent-xsd10-date" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xsddt#probe-year-zero> a owl:Ontology .
+        xsddt:YearZeroDate rdfs:subClassOf xsddt:Xsd10Date .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-inconsistent-union-special> a cq:Question ;
+    cq:id "inconsistent-union-special" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xsddt#probe-union> a owl:Ontology .
+        xsddt:memberType a owl:ObjectProperty .
+        xsddt:sampleUnion xsddt:memberType xsddt:anyAtomicType .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-inconsistent-only-xml11> a cq:Question ;
+    cq:id "inconsistent-only-xml11" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xsddt#probe-edition> a owl:Ontology .
+        xsddt:usesDatatypeDefinitions a owl:ObjectProperty , owl:FunctionalProperty .
+        xsddt:xml10Definitions owl:differentFrom xsddt:xml11Definitions .
+        xsddt:sampleAssessment xsddt:usesDatatypeDefinitions xsddt:xml11Definitions .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#cq-inconsistent-element-is-definition> a cq:Question ;
+    cq:id "inconsistent-element-is-definition" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xsddt#probe-element-definition> a owl:Ontology .
+        xsddt:SimpleTypeElement rdfs:subClassOf xsddt:SimpleTypeDefinition .
+        """ .

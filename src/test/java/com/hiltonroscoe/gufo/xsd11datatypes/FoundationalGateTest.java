@@ -145,6 +145,24 @@ class FoundationalGateTest {
         assertTrue(firstClass > decision, "the value decision precedes any class");
         assertTrue(values.contains("No XDM class is declared") || values.contains("No class in https://hiltonroscoe.com/ns/gufo/xdm#"),
                 "the value decision names the missing XDM class");
+        assertFalse(values.contains("gufo:categorizes"), "a datatype class is not a subclass of the value it classifies");
+        assertDatatypeIsOnlyAType(values, "anyAtomicType");
+        assertDatatypeIsOnlyAType(values, "anySimpleType");
+        String builtins = Files.readString(ROOT.resolve("ontology/builtins.ttl"), StandardCharsets.UTF_8);
+        assertDatatypeIsOnlyAType(builtins, "string");
+        assertFalse(builtins.contains("rdfs:subClassOf"), "built-in datatype classes do not subclass values");
+    }
+
+    private static void assertDatatypeIsOnlyAType(String turtle, String localName) {
+        int at = turtle.indexOf("xsddt:" + localName + " a owl:Class");
+        assertTrue(at >= 0, localName);
+        int end = turtle.indexOf("cov:clauseNumber", at);
+        String block = turtle.substring(at, end);
+        assertTrue(block.contains("gufo:Type"), localName);
+        assertFalse(block.contains("gufo:AbstractIndividualType"), localName + " is not an abstract individual");
+        assertFalse(block.contains("rdfs:subClassOf xsddt:AtomicValue"), localName);
+        assertFalse(block.contains("rdfs:subClassOf xsddt:SimpleValue"), localName);
+        assertFalse(block.contains("rdfs:subClassOf xsddt:ListValue"), localName);
     }
 
     private static void assertNoXdmClass(List<Path> files) throws Exception {

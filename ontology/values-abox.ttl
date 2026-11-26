@@ -39,20 +39,24 @@ xsddt:xml10Definitions a xsddt:Xml10BasedDefinitions ;
 xsddt:xml11Definitions a xsddt:Xml11BasedDefinitions ;
     rdfs:label "XML 1.1-based datatype definitions"@en .
 
-xsddt:sampleString a xsddt:string ;
+xsddt:sampleString a xsddt:AtomicValue ;
+    xsddt:hasDatatype xsddt:string ;
     rdfs:label "sample string value"@en .
 
 xsddt:sampleLiteral a xsddt:Literal ;
     rdfs:label "sample literal"@en ;
     xsddt:denotes xsddt:sampleString .
 
-xsddt:sampleInteger a xsddt:integer ;
+xsddt:sampleInteger a xsddt:AtomicValue ;
+    xsddt:hasDatatype xsddt:integer ;
     rdfs:label "sample integer"@en .
 
-xsddt:sampleNmToken a xsddt:NMTOKEN ;
+xsddt:sampleNmToken a xsddt:AtomicValue ;
+    xsddt:hasDatatype xsddt:NMTOKEN ;
     rdfs:label "sample NMTOKEN"@en .
 
-xsddt:sampleNmtokens a xsddt:NMTOKENS ;
+xsddt:sampleNmtokens a xsddt:ListValue ;
+    xsddt:hasDatatype xsddt:NMTOKENS ;
     rdfs:label "sample NMTOKENS"@en ;
     xsddt:hasItem xsddt:sampleNmToken .
 
@@ -62,22 +66,23 @@ xsddt:sampleNonUriNamespace a xsddt:NonUriIriNamespaceName ;
 xsddt:sampleLocalName a xsddt:LocalNameValue ;
     rdfs:label "sample local name"@en .
 
-xsddt:sampleQName a xsddt:QName ;
+xsddt:sampleQName a xsddt:QNameValue ;
+    xsddt:hasDatatype xsddt:QName ;
     rdfs:label "sample QName"@en ;
     xsddt:namespaceNameValue xsddt:sampleNonUriNamespace ;
     xsddt:localNameValue xsddt:sampleLocalName .
 
 xsddt:sampleYearZero a xsddt:YearZeroDate ;
+    xsddt:hasDatatype xsddt:date ;
     rdfs:label "sample year-zero date"@en .
 
-xsddt:sampleUnion a owl:Class , owl:NamedIndividual , gufo:Type , gufo:AbstractIndividualType ,
+xsddt:sampleUnion a owl:Class , owl:NamedIndividual , gufo:Type ,
         xsddt:UnionDatatype , xsddt:OrdinaryDatatype ;
-    rdfs:subClassOf xsddt:SimpleValue , xsddt:anySimpleType ;
     xsddt:baseType xsddt:anySimpleType ;
     xsddt:hasVariety xsddt:unionVariety ;
     xsddt:memberType xsddt:string , xsddt:decimal ;
     rdfs:label "sample union"@en ;
-    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. A user-derived union of string and decimal. Members are not special datatypes."@en .
+    rdfs:comment "Types, then Type. A user-derived union of string and decimal. It is not an abstract individual and not a subclass of SimpleValue. Members are not special datatypes."@en .
 
 xsddt:sampleSimpleType a xsddt:SimpleTypeDefinition ;
     rdfs:label "sample simple type definition"@en ;

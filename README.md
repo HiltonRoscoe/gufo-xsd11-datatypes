@@ -10,7 +10,7 @@ W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, W3C Recommendati
 
 ## Value decision
 
-A datatype that classifies values is a `gufo:Type`. An atomic value is an abstract individual. The decision is in `ontology/values.ttl`, before any datatype class and before any XDM class. No XDM class is declared. IEEE 754-2008 and ISO 8601 value-space constructions stay recorded.
+A datatype that classifies values is a `gufo:Type` and is not an abstract individual. An atomic value is the abstract individual. The datatype class is not a subclass of the value it classifies. The decision is in `ontology/values.ttl`, before any datatype class and before any XDM class. No XDM class is declared. IEEE 754-2008 and ISO 8601 value-space constructions stay recorded.
 
 ## Reference decisions
 

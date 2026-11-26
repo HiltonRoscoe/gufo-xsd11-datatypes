@@ -6,7 +6,7 @@ XML Schema Part 2: Datatypes Second Edition, 28 October 2004, is an earlier edit
 
 ## Value decision
 
-A datatype that classifies values is a `gufo:Type`. An atomic value is an abstract individual. `AtomicDatatype` categorizes `AtomicValue`, `ListDatatype` categorizes `ListValue`, and `UnionDatatype` categorizes `SimpleValue`. No XDM class is declared. The owner `https://hiltonroscoe.com/ns/gufo/xdm#` has no repository. The decision is the comment at the top of `ontology/values.ttl`, before any class.
+A datatype that classifies values is a `gufo:Type` and is not an abstract individual. It is not a `gufo:AbstractIndividualType` and it is not a subclass of the value it classifies. An atomic value is the abstract individual. No XDM class is declared. The owner `https://hiltonroscoe.com/ns/gufo/xdm#` has no repository. The decision is the comment at the top of `ontology/values.ttl`, before any class.
 
 ## How this ontology refers to others
 

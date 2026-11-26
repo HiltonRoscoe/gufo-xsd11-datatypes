@@ -9,11 +9,12 @@
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 # VALUE DECISION, before any class and before any XDM class.
-# A datatype that classifies values is a gufo:Type. AtomicDatatype categorizes
-# AtomicValue, ListDatatype categorizes ListValue, and UnionDatatype categorizes
-# SimpleValue. An atomic value is a gufo:AbstractIndividual, a member of a
-# value space, not a quality and not an XDM item. A list value is an abstract
-# individual and is not an atomic value. No XDM class is declared. The owner
+# A datatype that classifies values is a gufo:Type and is not also an abstract
+# individual. It is not a gufo:AbstractIndividualType and it is not a subclass
+# of the value it classifies. An atomic value is the abstract individual, a
+# member of a value space, not a quality and not an XDM item. A list value is
+# an abstract individual and is not an atomic value. No XDM class is declared.
+# The owner
 # https://hiltonroscoe.com/ns/gufo/xdm# has no repository. A later XDM ontology
 # imports this decision and does not declare a second value class.
 # IEEE 754-2008 and ISO 8601 constructions of the float, double, and date
@@ -42,8 +43,9 @@
     dc:title "gUFO-XSD 1.1 Part 2 value decision"@en ;
     rdfs:comment """
         Value decision for XSD 1.1 Part 2 Datatypes, before any XDM class.
-        A datatype that classifies values is a gufo:Type.
-        An atomic value is an abstract individual.
+        A datatype that classifies values is a gufo:Type and is not an abstract individual.
+        It is not a subclass of the value it classifies.
+        An atomic value is the abstract individual.
         No class in https://hiltonroscoe.com/ns/gufo/xdm# is declared.
         The spine imports gUFO and markup only.
     """@en .
@@ -91,7 +93,7 @@ xsddt:ListValue a owl:Class , gufo:AbstractIndividualType ;
 xsddt:Datatype a owl:Class , owl:NamedIndividual , gufo:Type ;
     rdfs:label "datatype"@en ;
     skos:definition "A datatype that classifies values. It has a value space, a lexical space, and a lexical mapping. It is not the simple type definition that describes it."@en ;
-    rdfs:comment "Types, then Type. No endurant stereotype. This higher-order type does not categorizes a value class, because anyType classifies complex values that this part does not model as individuals."@en ;
+    rdfs:comment "Types, then Type. A datatype is not an abstract individual and is not a subclass of the value it classifies. anyType classifies complex values that this part does not model as individuals."@en ;
     cov:clauseNumber "2.1" .
 
 xsddt:SpecialDatatype a owl:Class , gufo:Type ;
@@ -119,7 +121,6 @@ xsddt:PrimitiveDatatype a owl:Class , gufo:Type ;
 
 xsddt:AtomicDatatype a owl:Class , gufo:Type ;
     rdfs:subClassOf xsddt:Datatype ;
-    gufo:categorizes xsddt:AtomicValue ;
     rdfs:subClassOf [
         a owl:Restriction ;
         owl:onProperty xsddt:hasVariety ;
@@ -127,13 +128,12 @@ xsddt:AtomicDatatype a owl:Class , gufo:Type ;
     ] ;
     rdfs:label "atomic datatype"@en ;
     skos:definition "A datatype whose value space is a set of atomic values. anyAtomicType and every datatype derived from it by restriction are atomic datatypes."@en ;
-    rdfs:comment "Types, then Type. Categorizes atomic values. The datatype is not itself an atomic value. Instances of this class are declared subclasses of AtomicValue."@en ;
+    rdfs:comment "Types, then Type. An atomic datatype classifies atomic values. It is not itself an atomic value and it is not a subclass of AtomicValue."@en ;
     cov:clauseNumber "2.4.1" .
 
 xsddt:ListDatatype a owl:Class , gufo:Type ;
     rdfs:subClassOf xsddt:Datatype ;
     owl:disjointWith xsddt:AtomicDatatype , xsddt:UnionDatatype ;
-    gufo:categorizes xsddt:ListValue ;
     rdfs:subClassOf [
         a owl:Restriction ;
         owl:onProperty xsddt:hasVariety ;
@@ -149,13 +149,12 @@ xsddt:ListDatatype a owl:Class , gufo:Type ;
     ] ;
     rdfs:label "list datatype"@en ;
     skos:definition "A datatype whose values are finite sequences of values of an item type. The item type is not itself a list datatype. The derivation base of a list is anySimpleType, not the item type."@en ;
-    rdfs:comment "Types, then Type. Categorizes list values. A list datatype is disjoint with atomic datatypes."@en ;
+    rdfs:comment "Types, then Type. A list datatype classifies list values. It is not a subclass of ListValue."@en ;
     cov:clauseNumber "2.4.1" .
 
 xsddt:UnionDatatype a owl:Class , gufo:Type ;
     rdfs:subClassOf xsddt:Datatype ;
     owl:disjointWith xsddt:AtomicDatatype , xsddt:ListDatatype ;
-    gufo:categorizes xsddt:SimpleValue ;
     rdfs:subClassOf [
         a owl:Restriction ;
         owl:onProperty xsddt:hasVariety ;
@@ -171,7 +170,7 @@ xsddt:UnionDatatype a owl:Class , gufo:Type ;
     ] ;
     rdfs:label "union datatype"@en ;
     skos:definition "A datatype whose value space is the union of the value spaces of its member datatypes, or a facet restriction of such a union. A special datatype is not a member of a union."@en ;
-    rdfs:comment "Types, then Type. Categorizes simple values. Disjoint with atomic datatypes and list datatypes."@en ;
+    rdfs:comment "Types, then Type. A union datatype classifies simple values. It is not a subclass of SimpleValue."@en ;
     cov:clauseNumber "2.4.1" .
 
 xsddt:anyType a owl:Class , owl:NamedIndividual , gufo:Type , xsddt:SpecialDatatype ;
@@ -181,22 +180,20 @@ xsddt:anyType a owl:Class , owl:NamedIndividual , gufo:Type , xsddt:SpecialDatat
     rdfs:comment "Types, then Type. No particular superclass: complex values are outside this part. Not an atomic value and not an XDM node."@en ;
     cov:clauseNumber "3.2" .
 
-xsddt:anySimpleType a owl:Class , owl:NamedIndividual , gufo:Type , gufo:AbstractIndividualType , xsddt:SpecialDatatype ;
-    rdfs:subClassOf xsddt:SimpleValue ;
+xsddt:anySimpleType a owl:Class , owl:NamedIndividual , gufo:Type , xsddt:SpecialDatatype ;
     xsddt:baseType xsddt:anyType ;
     xsddt:hasVariety xsddt:absentVariety ;
     rdfs:label "anySimpleType"@en ;
     skos:definition "The special datatype whose value space is every simple value. It is the base of every list datatype and every union datatype."@en ;
-    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. The individual is a special datatype. The class classifies simple values."@en ;
+    rdfs:comment "Types, then Type. Not an abstract individual and not a subclass of SimpleValue."@en ;
     cov:clauseNumber "3.2" .
 
-xsddt:anyAtomicType a owl:Class , owl:NamedIndividual , gufo:Type , gufo:AbstractIndividualType , xsddt:SpecialDatatype , xsddt:AtomicDatatype ;
-    rdfs:subClassOf xsddt:AtomicValue , xsddt:anySimpleType ;
+xsddt:anyAtomicType a owl:Class , owl:NamedIndividual , gufo:Type , xsddt:SpecialDatatype , xsddt:AtomicDatatype ;
     xsddt:baseType xsddt:anySimpleType ;
     xsddt:hasVariety xsddt:atomicVariety ;
     rdfs:label "anyAtomicType"@en ;
     skos:definition "The special atomic datatype whose value space is every atomic value. Every primitive datatype is derived from it."@en ;
-    rdfs:comment "Abstract individual, then AbstractIndividualType, and Type. Instance of AtomicDatatype, so this class is a subclass of AtomicValue. Not a primitive."@en ;
+    rdfs:comment "Types, then Type. Not an abstract individual and not a subclass of AtomicValue. Not a primitive."@en ;
     cov:clauseNumber "3.2" .
 
 # ---------------------------------------------------------------------------
@@ -277,6 +274,14 @@ xsddt:denotes a owl:ObjectProperty ;
     rdfs:range xsddt:Value ;
     rdfs:comment "An object property. Not a relator. The literal and the value are abstract individuals, not endurants."@en ;
     cov:clauseNumber "2.3" .
+
+xsddt:hasDatatype a owl:ObjectProperty ;
+    rdfs:label "has datatype"@en ;
+    skos:definition "Relates a value to a datatype that classifies it. The value is the abstract individual. The datatype is a type and is not that value."@en ;
+    rdfs:domain xsddt:Value ;
+    rdfs:range xsddt:Datatype ;
+    rdfs:comment "Not a relator. Does not make the datatype a subclass of the value."@en ;
+    cov:clauseNumber "2.1" .
 
 xsddt:hasLexicalSpace a owl:ObjectProperty , owl:FunctionalProperty ;
     rdfs:label "has lexical space"@en ;
@@ -398,17 +403,36 @@ xsddt:LocalNameValue a owl:Class , gufo:AbstractIndividualType ;
     skos:definition "The local-name part of a QName value."@en ;
     rdfs:comment "Abstract individual, then AbstractIndividualType."@en .
 
+xsddt:QNameValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsddt:AtomicValue ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xsddt:namespaceNameValue ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xsddt:NamespaceSlot
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xsddt:localNameValue ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xsddt:LocalNameValue
+    ] ;
+    rdfs:label "QName value"@en ;
+    skos:definition "An atomic value classified by the QName datatype. It is the value, not the datatype."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a subclass of the QName datatype and not an expanded name."@en ;
+    cov:clauseNumber "3.3" .
+
 xsddt:namespaceNameValue a owl:ObjectProperty , owl:FunctionalProperty ;
     rdfs:label "namespace name value"@en ;
     skos:definition "Relates a QName value to its one namespace slot."@en ;
-    rdfs:domain xsddt:QName ;
+    rdfs:domain xsddt:QNameValue ;
     rdfs:range xsddt:NamespaceSlot ;
     rdfs:comment "Not a relator."@en .
 
 xsddt:localNameValue a owl:ObjectProperty , owl:FunctionalProperty ;
     rdfs:label "local name value"@en ;
     skos:definition "Relates a QName value to its one local name."@en ;
-    rdfs:domain xsddt:QName ;
+    rdfs:domain xsddt:QNameValue ;
     rdfs:range xsddt:LocalNameValue ;
     rdfs:comment "Not a relator."@en .
 
@@ -426,15 +450,15 @@ xsddt:Xsd11DatatypesLanguage a owl:Class , gufo:AbstractIndividualType ;
     rdfs:comment "Abstract individual, then AbstractIndividualType."@en .
 
 xsddt:YearZeroDate a owl:Class , gufo:AbstractIndividualType ;
-    rdfs:subClassOf xsddt:date ;
+    rdfs:subClassOf xsddt:AtomicValue ;
     owl:disjointWith xsddt:Xsd10Date ;
     rdfs:label "year-zero date"@en ;
-    skos:definition "A date whose year number is zero, in the astronomical numbering this edition uses. The earlier edition excluded year zero."@en ;
-    rdfs:comment "Abstract individual, then AbstractIndividualType. The parent is the date datatype of this edition."@en ;
+    skos:definition "A date value whose year number is zero, in the astronomical numbering this edition uses. The earlier edition excluded year zero. The value is not the date datatype."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a datatype and not a subclass of the date datatype."@en ;
     cov:clauseNumber "1.1" .
 
 xsddt:Xsd10Date a owl:Class , gufo:AbstractIndividualType ;
-    rdfs:subClassOf xsddt:date ;
+    rdfs:subClassOf xsddt:AtomicValue ;
     rdfs:label "XSD 1.0 date"@en ;
     skos:definition "A date as the earlier edition constrained it, with year zero excluded. This class is a local witness of that excluded axiom. It is not a datatype of this Recommendation and it is not imported from an XSD 1.0 ontology."@en ;
     rdfs:comment "Abstract individual, then AbstractIndividualType. Disjoint with year-zero dates. Not an import of the earlier edition."@en ;

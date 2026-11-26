@@ -100,7 +100,7 @@
     cq:expectedCount 1 ;
     cq:sparql """
         PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
-        ASK { xsddt:sampleYearZero a xsddt:date }
+        ASK { xsddt:sampleYearZero a xsddt:AtomicValue ; xsddt:hasDatatype xsddt:date }
         """ .
 
 <https://hiltonroscoe.com/ns/gufo/xsddt#cq-recommendation-defines-language> a cq:Question ;
@@ -203,7 +203,7 @@
         @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
         @prefix owl: <http://www.w3.org/2002/07/owl#> .
         <https://hiltonroscoe.com/ns/gufo/xsddt#probe-list-as-atomic> a owl:Ontology .
-        xsddt:NMTOKENS rdfs:subClassOf xsddt:AtomicValue .
+        xsddt:ListValue rdfs:subClassOf xsddt:AtomicValue .
         """ .
 
 <https://hiltonroscoe.com/ns/gufo/xsddt#cq-inconsistent-qname-subclass> a cq:Question ;
@@ -216,7 +216,7 @@
         @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
         @prefix owl: <http://www.w3.org/2002/07/owl#> .
         <https://hiltonroscoe.com/ns/gufo/xsddt#probe-qname> a owl:Ontology .
-        xsddt:QName rdfs:subClassOf xmlns11:ExpandedName .
+        xsddt:QNameValue rdfs:subClassOf xmlns11:ExpandedName .
         xmlns11:ExpandedName rdfs:subClassOf [
             a owl:Restriction ;
             owl:onProperty xsddt:namespaceNameValue ;
@@ -251,7 +251,7 @@
         @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
         @prefix owl: <http://www.w3.org/2002/07/owl#> .
         <https://hiltonroscoe.com/ns/gufo/xsddt#probe-year-zero> a owl:Ontology .
-        xsddt:date rdfs:subClassOf xsddt:Xsd10Date .
+        xsddt:YearZeroDate rdfs:subClassOf xsddt:Xsd10Date .
         """ .
 
 <https://hiltonroscoe.com/ns/gufo/xsddt#cq-inconsistent-union-special> a cq:Question ;

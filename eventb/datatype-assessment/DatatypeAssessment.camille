@@ -1,0 +1,28 @@
+machine DatatypeAssessment /* Abstract machine for clause 5. A conforming processor checks datatype validity of a literal. The check ends accepted or rejected. Membership in the lexical space is the concrete strengthening. */
+
+sees XsddtAssessment
+
+variables
+  phase /* Current assessment phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event assess /* Check datatype validity. Clause 5 requires the validation rules when this check runs. */
+  any lit datatype processor
+  where
+  @grd_phase phase=pending
+  @grd_lit lit∈Literal
+  @grd_datatype datatype∈Datatype
+  @grd_processor processor∈Conforming
+  then
+  @act_phase phase :∈ {accepted,rejected}
+  end
+
+end

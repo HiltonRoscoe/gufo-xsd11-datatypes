@@ -1,0 +1,19 @@
+context XsddtAssessment /* Shallow context for XSD 1.1 Part 2 clause 5. Literal, Datatype, and Conforming are the carrier sets a guard quantifies over. Phase is machine state and is not a gUFO class. inLexical is the characteristic function of lexical-space membership. It is not a second lexical-space class. denotes stays the object property. This context does not copy the whiteSpace enumeration. The conformance module does not import this file. */
+
+sets
+  Literal /* Individuals of xsddt:Literal. The literal is not the value. */
+  Datatype /* Individuals of xsddt:Datatype. A datatype is a type, not a value. */
+  Conforming /* Individuals of xsddt:ConformingProcessor. The kind stays in the conformance module. */
+  Phase /* Assessment phase. Not an OWL class. */
+
+constants
+  pending
+  accepted
+  rejected
+  inLexical
+
+axioms
+  @phases partition(Phase,{pending},{accepted},{rejected}) /* The check is pending, or it has ended accepted, or it has ended rejected. */
+  @in_lexical inLexical∈Datatype×Literal→BOOL /* TRUE exactly when the literal is in the lexical space of the datatype. */
+
+end

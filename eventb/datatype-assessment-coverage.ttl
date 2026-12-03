@@ -1,0 +1,437 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+
+# Clause-by-clause Event-B coverage for XSD 1.1 Part 2.
+# Not part of the reasoned ontology. Imports only the Event-B coverage vocabulary.
+# The development is eventb/datatype-assessment/. XML and Namespaces machines are not restated.
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "gUFO-XSD 1.1 Part 2 Event-B coverage"@en ;
+    rdfs:comment "Sentences of the datatype recommendation considered for Rodin. The conformance module does not import this document."@en .
+
+xsddt:EventB-literal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "context" ;
+    ebcov:subject xsddt:Literal ;
+    ebcov:rodinComponent "XsddtAssessment.buc" ;
+    ebcov:rodinElement "Literal" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsddt#Assessment; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#Literal; class: Transition; claim: the check quantifies over a literal. The literal stays an abstract individual and is not the value it denotes."@en ;
+    rdfs:label "assessment literal carrier"@en .
+
+xsddt:EventB-datatype a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "context" ;
+    ebcov:subject xsddt:Datatype ;
+    ebcov:rodinComponent "XsddtAssessment.buc" ;
+    ebcov:rodinElement "Datatype" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsddt#Assessment; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#Datatype; class: Transition; claim: the check quantifies over a datatype. The datatype stays a type and is not a value."@en ;
+    rdfs:label "assessment datatype carrier"@en .
+
+xsddt:EventB-conforming a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "context" ;
+    ebcov:subject xsddt:ConformingProcessor ;
+    ebcov:rodinComponent "XsddtAssessment.buc" ;
+    ebcov:rodinElement "Conforming" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsddt#Assessment; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#ConformingProcessor; class: Transition; claim: the check is performed by a conforming processor. The kind stays in the conformance module."@en ;
+    rdfs:label "assessment processor carrier"@en .
+
+xsddt:EventB-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XsddtAssessment.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsddt#Assessment; carrier: none; class: Transition; claim: pending, accepted, and rejected are machine state. They are not a gUFO class and they are not the whiteSpace enumeration."@en ;
+    rdfs:label "assessment phase"@en .
+
+xsddt:EventB-in-lexical a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XsddtAssessment.buc" ;
+    ebcov:rodinElement "inLexical" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsddt#Assessment; carrier: none; class: Transition; claim: inLexical is the characteristic function of lexical-space membership. It is not a second lexical-space class, and denotes stays the object property."@en ;
+    rdfs:label "lexical membership function"@en .
+
+xsddt:EventB-phase-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "DatatypeAssessment.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsddt#Assessment; carrier: none; class: Transition; claim: phase is absent as a settled outcome until the check. The variable is not a second class."@en ;
+    rdfs:label "assessment phase variable"@en .
+
+xsddt:EventB-assess a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "DatatypeAssessment.bum" ;
+    ebcov:rodinElement "assess" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "lit∈Literal" ;
+    ebcov:guard "datatype∈Datatype" ;
+    ebcov:guard "processor∈Conforming" ;
+    ebcov:action "phase :∈ {accepted,rejected}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsddt#Assessment; carrier: none; class: Transition; claim: phase=pending, after accepted or rejected. Clause 5 requires a minimally conforming processor to implement the validation rules when it checks a literal."@en ;
+    rdfs:label "assessment event"@en .
+
+xsddt:EventB-accept a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DatatypeAssessment_flag.bum" ;
+    ebcov:rodinElement "accept" ;
+    ebcov:refines "assess" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "lit∈Literal" ;
+    ebcov:guard "datatype∈Datatype" ;
+    ebcov:guard "processor∈Conforming" ;
+    ebcov:guard "inLexical(datatype↦lit)=TRUE" ;
+    ebcov:action "phase ≔ accepted" ;
+    ebcov:action "invalid ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsddt#Assessment; carrier: none; class: Transition; claim: phase=pending and inLexical(datatype↦lit)=TRUE, after accepted. Membership is the Datatype Valid direction. denotes stays the object property."@en ;
+    rdfs:label "assessment accept refinement"@en .
+
+xsddt:EventB-reject a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DatatypeAssessment_flag.bum" ;
+    ebcov:rodinElement "reject" ;
+    ebcov:refines "assess" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "lit∈Literal" ;
+    ebcov:guard "datatype∈Datatype" ;
+    ebcov:guard "processor∈Conforming" ;
+    ebcov:guard "inLexical(datatype↦lit)=FALSE" ;
+    ebcov:action "phase ≔ rejected" ;
+    ebcov:action "invalid ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsddt#Assessment; carrier: none; class: Transition; claim: phase=pending and inLexical(datatype↦lit)=FALSE, after rejected. The other direction of Datatype Valid. An unguarded rejection would drop the membership test."@en ;
+    rdfs:label "assessment reject refinement"@en .
+
+xsddt:EventB-invalid a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DatatypeAssessment_flag.bum" ;
+    ebcov:rodinElement "invalid" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsddt#Assessment; carrier: none; class: Transition; claim: invalid is the machine view of a failed check. xsddt:DatatypeInvalidity stays a situation type, and the literal is not a violation subject."@en ;
+    rdfs:label "assessment invalid flag"@en .
+
+xsddt:EventB-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DatatypeAssessment_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsddt#Assessment; carrier: none; class: Transition; claim: phase=rejected exactly when invalid=TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "assessment gluing invariant"@en .
+
+xsddt:EventB-1_1-recommendation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:Xsd11DatatypesRecommendation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#Xsd11DatatypesRecommendation; class: Classification; claim: inherence markup:Recommendation. This edition of 5 April 2012 is the tracked recommendation. The earlier edition is cited and not imported."@en ;
+    rdfs:label "1.1 recommendation"@en .
+
+xsddt:EventB-1_1-year-zero a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:YearZeroDate ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#YearZeroDate; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xsddt#Xsd10Date. Year zero is a value of this edition. It is not a phase and it is not the date datatype."@en ;
+    rdfs:label "1.1 year zero"@en .
+
+xsddt:EventB-edition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsddt:XmlEditionDefinitions ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#XmlEditionDefinitions; class: Undetermined; claim: unresolved. The choice of the 1.0 or the 1.1 datatype definitions is implementation-defined. When both are supported, the choice in one assessment episode should be under user control, and a version-label heuristic should be overridable. This development does not put an edition into the assessment machine and does not restate the XML or Namespaces machines."@en ;
+    rdfs:label "1.3 edition choice"@en .
+
+xsddt:EventB-qname-edition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsddt:NamespaceNameValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#NamespaceNameValue; class: Undetermined; claim: unresolved. A namespace name is a URI under the 1.0-based definitions and an IRI under the 1.1-based definitions. The edition does not choose one for every assessment."@en ;
+    rdfs:label "3.3 namespace name family"@en .
+
+xsddt:EventB-2_1-datatype a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:Datatype ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#Datatype; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xsddt#hasLexicalSpace. A datatype has a value space, a lexical space, and a lexical mapping. The datatype is not the value and not the simple type definition."@en ;
+    rdfs:label "2.1 datatype properties"@en .
+
+xsddt:EventB-2_2-abstraction a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:Value ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#Value; class: Classification; claim: inherence abstract individual. A value is an abstraction. The edition prescribes no internal representation."@en ;
+    rdfs:label "2.2 value abstraction"@en .
+
+xsddt:EventB-2_2-equality a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:Value ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#Value; class: Classification; claim: functional equality on a value space. Identity and equality are relations on values already in the space. They are not a before and after."@en ;
+    rdfs:label "2.2 equality"@en .
+
+xsddt:EventB-2_2-list-identity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:ListValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#ListValue; class: Shape; claim: order https://hiltonroscoe.com/ns/gufo/xsddt#AtomicValue. Two list values are identical when they have the same length and pairwise identical items. The co-existing item order is not a phase."@en ;
+    rdfs:label "2.2 list identity"@en .
+
+xsddt:EventB-2_3-denotes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:Literal ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#Literal; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xsddt#denotes for a primitive or ordinary atomic datatype. The lexical mapping is a prescribed relation. A union mapping need not be a function, and denotes stays non-functional because QName and NOTATION depend on context. The literal is not the value."@en ;
+    rdfs:label "2.3 lexical mapping"@en .
+
+xsddt:EventB-2_3-canonical a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:Literal ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#Literal; class: Classification; claim: functional canonical mapping where the edition defines one. Schema processing does not require a canonical mapping. QName and NOTATION have none. That absence is not an event."@en ;
+    rdfs:label "2.3 canonical mapping"@en .
+
+xsddt:EventB-2_3-dropped a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:LexicalSpace ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#LexicalSpace; class: Classification; claim: functional derived lexical space. A character string outside the range of a pre-lexical transformation is not in the derived lexical space, so the lexical mapping is not applied to it. The transformation itself is the recorded whiteSpace rewrite."@en ;
+    rdfs:label "2.3 pre-lexical range"@en .
+
+xsddt:EventB-2_4-varieties a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:AtomicDatatype ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#AtomicDatatype; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xsddt#ListDatatype and https://hiltonroscoe.com/ns/gufo/xsddt#UnionDatatype. Atomic, list, and union stay disjoint. An item type is not a list datatype. A special datatype is not a member of a union. The variety enumeration stays in the values module."@en ;
+    rdfs:label "2.4.1 varieties"@en .
+
+xsddt:EventB-2_4-values a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:AtomicValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#AtomicValue; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xsddt#ListValue. An atomic value is not a list value. A list value is a finite sequence of atomic values. That co-existing order is a shape, not a phase, and the datatype is not a subclass of the value."@en ;
+    rdfs:label "2.4.1 atomic and list values"@en .
+
+xsddt:EventB-3_2-special a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:anyAtomicType ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#anyAtomicType; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xsddt#SpecialDatatype. anyType, anySimpleType, and anyAtomicType are the special datatypes. anyType classifies complex values that this part does not model as individuals. None of the three is a primitive."@en ;
+    rdfs:label "3.2 special datatypes"@en .
+
+xsddt:EventB-3_3-primitives a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:string ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#string; class: Classification; claim: disjoint the other primitive datatype classes. The built-in primitives are pairwise disjoint. Each stays a type and not a subclass of the value it classifies."@en ;
+    rdfs:label "3.3 primitive disjointness"@en .
+
+xsddt:EventB-3_3-qname a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:QNameValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#QNameValue; class: Classification; claim: cardinality one namespace slot and one local name. The value is not the QName datatype and not an expanded name."@en ;
+    rdfs:label "3.3 QName value"@en .
+
+xsddt:EventB-3_3-float-equality a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:float ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#float; class: Classification; claim: functional equality. The float section states that NaN is not equal to NaN, that positive and negative zero compare equal and are not identical, and that NaN is incomparable with every value including itself. That relation is not a phase. The binary format stays with appendix D.1."@en ;
+    rdfs:label "3.3 float equality"@en .
+
+xsddt:EventB-3_3-whitespace-values a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsddt#facets. The built-in whiteSpace values, including preserve on string, are individuals of the facets document. The builtins document does not import that document, so those values are not carriers of a 3.3 sentence."@en ;
+    rdfs:label "3.3 whiteSpace values outside the closure"@en .
+
+xsddt:EventB-3_4-ordinary a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:integer ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#integer; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xsddt#negativeInteger from https://hiltonroscoe.com/ns/gufo/xsddt#nonNegativeInteger, and https://hiltonroscoe.com/ns/gufo/xsddt#positiveInteger from https://hiltonroscoe.com/ns/gufo/xsddt#nonPositiveInteger. Ordinary built-ins, including integer and the list datatypes, stay types derived by restriction, list, or union."@en ;
+    rdfs:label "3.4 ordinary datatypes"@en .
+
+xsddt:EventB-3_4-durations a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:yearMonthDuration ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#yearMonthDuration; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xsddt#dayTimeDuration. The two duration varieties stay disjoint types."@en ;
+    rdfs:label "3.4 duration varieties"@en .
+
+xsddt:EventB-4_1-definition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:SimpleTypeDefinition ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#SimpleTypeDefinition; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xsddt#SimpleTypeElement. The definition, the element, and the datatype stay distinct. describesDatatype and spells stay functional."@en ;
+    rdfs:label "4.1 definition and element"@en .
+
+xsddt:EventB-4_1-valid a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:Literal ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#Literal; class: Classification; claim: functional lexical-space membership. A literal is datatype-valid with respect to a simple type definition exactly when it is a member of the corresponding datatype's lexical space. Assessment is declared in the conformance document, which this clause's closure does not import, so this passage names no event. The check that implements the rule is the clause 5 machine."@en ;
+    rdfs:label "4.1 datatype valid"@en .
+
+xsddt:EventB-4_1-union a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:UnionDatatype ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#UnionDatatype; class: Classification; claim: functional member type. A union literal is datatype-valid when it is datatype-valid against at least one member type. That relationship has no before and after in this closure."@en ;
+    rdfs:label "4.1 union validity"@en .
+
+xsddt:EventB-list-sequence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsddt:ListValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#ListValue; class: Transition; claim: each space-delimited token is datatype-valid against the item type, and V is the sequence of those values in order. The checker rejects that assignment: not Event-B text at '∣' in V ≔ {i↦item(i)∣i∈order}. A phase named listed would drop the order."@en ;
+    rdfs:label "4.1 list sequence"@en .
+
+xsddt:EventB-prelexical-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsddt:Literal ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#Literal; class: Undetermined; claim: unresolved. When more than one pre-lexical facet applies, whiteSpace is applied first, and the order of the implementation-defined facets is implementation-defined. The edition does not choose one after-state for those later facets, so this development adds no phase for them."@en ;
+    rdfs:label "4.1 pre-lexical order"@en .
+
+xsddt:EventB-structures-map a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsdstr#. Schema-document-aware conformance maps an XML simple-type representation to a component by the mapping rules, including the annotation mapping defined in Structures. The values document does not import that ontology. The element and the definition stay distinct, so the mapping is not a phase that identifies them."@en ;
+    rdfs:label "4.1 schema mapping"@en .
+
+xsddt:EventB-4_2-ordered a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:OrderedFacet ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#OrderedFacet; class: Classification; claim: enumeration false, partial, and total. The ordered facet reports a property of a value space. The three values stay the closed enumeration. A union's ordered value is defined from its members and is not a before and after."@en ;
+    rdfs:label "4.2 ordered facet"@en .
+
+xsddt:EventB-4_2-other a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:FundamentalFacet ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#FundamentalFacet; class: Classification; claim: subclass bounded, cardinality, and numeric facets. Each reports a property of a value space. None is a quality of an endurant and none is a phase."@en ;
+    rdfs:label "4.2 other fundamental facets"@en .
+
+xsddt:EventB-4_3-constraint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:ConstrainingFacet ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#ConstrainingFacet; class: Classification; claim: subclass markup:Constraint. A constraining facet restricts a value space or a lexical space. The length, bound, pattern, enumeration, and digit facets are that restriction with no before and after."@en ;
+    rdfs:label "4.3 constraining facets"@en .
+
+xsddt:EventB-4_3-whitespace-enum a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:WhiteSpaceValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#WhiteSpaceValue; class: Classification; claim: enumeration preserve, replace, and collapse. preserve leaves the literal unchanged. A value may not become less restrictive than its base. The context does not copy the three individuals, because no guard needs them."@en ;
+    rdfs:label "4.3 whiteSpace enumeration"@en .
+
+xsddt:EventB-4_3-timezone a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:TimezonePresence ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#TimezonePresence; class: Classification; claim: enumeration required, prohibited, and optional. explicitTimezone is that closed choice. It is not a phase."@en ;
+    rdfs:label "4.3 explicitTimezone"@en .
+
+xsddt:EventB-4_3-builtins a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsddt#builtins. Section 4.3 fixes whiteSpace to preserve on string and to collapse on the other atomic datatypes and on lists. Those datatype classes are declared in the builtins document, which the facets document does not import."@en ;
+    rdfs:label "4.3 built-in whiteSpace outside the closure"@en .
+
+xsddt:EventB-replace a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsddt:Literal ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#Literal; class: Transition; claim: each occurrence of #x9, #xA, and #xD in the literal is replaced by #x20. The checker rejects that assignment: not Event-B text at '#' in literal ≔ {i↦#x20∣i∈dom(literal)∧literal(i)∈{#x9,#xA,#xD}}∪{i↦literal(i)∣i∈dom(literal)∧literal(i)∉{#x9,#xA,#xD}}. A phase named replaced would drop the character rule."@en ;
+    rdfs:label "4.3 whiteSpace replace"@en .
+
+xsddt:EventB-collapse a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsddt:Literal ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#Literal; class: Transition; claim: after replace, contiguous #x20 sequences become one #x20 and a #x20 at either end is removed. The checker rejects that assignment: not Event-B text at '#' in literal ≔ {i↦#x20∣contiguous(i)∧¬edge(i)}. A phase named collapsed would drop the character rule."@en ;
+    rdfs:label "4.3 whiteSpace collapse"@en .
+
+xsddt:EventB-4_3-no-rule a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsdstr#. This specification associates no validation rule with whiteSpace. Normalization during validation is the Structures procedure. The facets document does not import that ontology, so the development does not make whiteSpace a second assessment."@en ;
+    rdfs:label "4.3 whiteSpace validation is Structures"@en .
+
+xsddt:EventB-assertions a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.13" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsddt:AssertionFacet ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#AssertionFacet; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. An assertion requires the value to satisfy an XPath 2.0 expression, and the facet value is a sequence of Assertion components. Evaluating it needs the XDM representation of the value. The facets document does not import that ontology. The facet stays a constraint."@en ;
+    rdfs:label "4.3.13 assertions"@en .
+
+xsddt:EventB-5-support a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:ConformingProcessor ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#ConformingProcessor; class: Classification; claim: inherence support for every built-in datatype and every constraint on schemas. That support is a standing property of a minimally conforming processor. It is not the check, which is the assessment machine."@en ;
+    rdfs:label "5 standing support"@en .
+
+xsddt:EventB-5-host a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsddt:ConformingProcessor ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#ConformingProcessor; class: Undetermined; claim: unresolved. A host language may further constrain what this specification leaves implementation-defined or implementation-dependent. The edition does not choose one host after-state."@en ;
+    rdfs:label "5 host language"@en .
+
+xsddt:EventB-5-invalidity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:DatatypeInvalidity ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#DatatypeInvalidity; class: Classification; claim: subclass markup:Violation. The invalidity is a situation. The literal is an abstract individual, so the class has no violation subject. The flag in the machine is not a second situation class."@en ;
+    rdfs:label "5 invalidity situation"@en .
+
+xsddt:EventB-5_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:SimpleTypeDefinition ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#SimpleTypeDefinition; class: Classification; claim: functional obedience to the constraints on schemas. Data conformance is that the definition and its XML representation obey those constraints. An XML representation can still fail to map to a conforming component once its base type is known. That is not a phase."@en ;
+    rdfs:label "5.3 data conformance"@en .
+
+xsddt:EventB-5_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No reasoned class declares clause 5.4, so no closure document can be chosen and the document list is empty. A partial implementation must indicate that it cannot process an oversized literal with assured correctness. The indication form is unconstrained. The literal must not be treated as invalid and must not be quietly changed. The numeric minima are limits, not a phase."@en ;
+    rdfs:label "5.4 partial implementation"@en .
+
+xsddt:EventB-D_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "D.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsddt:float ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#float; class: Undetermined; claim: unresolved. The float and double binary formats and the exact lexical mappings are the IEEE 754-2008 tables. That standard has no local text and no ontology IRI. The datatype classes stay, and the equality stated in the float section stays in the 3.3 row."@en ;
+    rdfs:label "D.1 IEEE value space"@en .
+
+xsddt:EventB-D_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "D.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsddt:date ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#date; class: Classification; claim: cardinality of the seven-property model, year, month, day, hour, minute, second, and timezone offset, with the unused properties absent on a partial datatype such as date. The value is not the datatype. The calculations that produce a new value are appendix E."@en ;
+    rdfs:label "D.2 seven properties"@en .
+
+xsddt:EventB-appendix-e a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "E" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsddt:Datatype ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#Datatype; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsddt#builtins. The appendix algorithms produce date, time, duration, and numeric values whose classes are declared in the builtins document. The values document, which declares the addressed datatype, does not import builtins. This development does not add that import."@en ;
+    rdfs:label "E arithmetic functions"@en .
+
+xsddt:EventB-unicode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "G" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsddt:PatternFacet ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#PatternFacet; class: Undetermined; claim: unresolved. A character class denotes the characters of a Unicode property. When an implementation supports more than one Unicode database and the properties differ, which property set is used for an assessment is implementation-defined. The pattern facet stays a constraint."@en ;
+    rdfs:label "G Unicode character class"@en .

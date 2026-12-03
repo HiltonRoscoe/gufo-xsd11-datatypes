@@ -1,0 +1,51 @@
+machine DatatypeAssessment_flag /* Superposition refinement. phase is retained. invalid records that the literal is not in the lexical space. The gluing invariant is phase = rejected exactly when invalid is TRUE. */
+
+refines DatatypeAssessment
+
+sees XsddtAssessment
+
+variables
+  phase /* Retained from DatatypeAssessment. */
+  invalid /* The check ended with the literal outside the lexical space. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_invalid invalid∈BOOL
+  @glue phase=rejected⇔invalid=TRUE /* Gluing invariant. Rejected is exactly an invalid literal. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_invalid invalid ≔ FALSE
+  end
+
+  event accept /* The literal is in the lexical space, so the check ends accepted. Refines assess. */
+  refines assess
+  any lit datatype processor
+  where
+  @grd_phase phase=pending
+  @grd_lit lit∈Literal
+  @grd_datatype datatype∈Datatype
+  @grd_processor processor∈Conforming
+  @grd_in inLexical(datatype↦lit)=TRUE
+  then
+  @act_phase phase ≔ accepted
+  @act_invalid invalid ≔ FALSE
+  end
+
+  event reject /* The literal is not in the lexical space, so the check ends rejected. Refines assess. */
+  refines assess
+  any lit datatype processor
+  where
+  @grd_phase phase=pending
+  @grd_lit lit∈Literal
+  @grd_datatype datatype∈Datatype
+  @grd_processor processor∈Conforming
+  @grd_out inLexical(datatype↦lit)=FALSE
+  then
+  @act_phase phase ≔ rejected
+  @act_invalid invalid ≔ TRUE
+  end
+
+end

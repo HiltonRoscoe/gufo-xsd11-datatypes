@@ -28,6 +28,12 @@ The gate is the OWL 2 DL profile, HermiT consistency and coherence, gUFO SHACL, 
 
 Definitions in the Turtle are original wording. `xsddt:specQuote` is declared and unused.
 
+## Event-B
+
+Clause 5 is a transition. A conforming processor assesses a literal and ends accepted when that literal is in the datatype's lexical space, and rejected when it is not. The development is `eventb/datatype-assessment/`. The clause-by-clause registry is `eventb/datatype-assessment-coverage.ttl`. It does not import a reasoned module, and no reasoned module imports the Event-B coverage vocabulary.
+
+The whiteSpace replace and collapse substitutions stay recorded. The checker rejects the character rewrite, so the development does not replace that rewrite with a phase. XML 1.0, XML 1.1, and both Namespaces editions are already upstream and are not restated.
+
 ## Layout
 
 ```
@@ -43,5 +49,7 @@ ontology/values-abox.ttl        examples
 ontology/clauses.ttl            leaf manifest
 ontology/coverage.ttl           one Coverage- entry per leaf
 cq/                             competency-question catalogs
+eventb/datatype-assessment/     Camille context, abstract machine, concrete machine
+eventb/datatype-assessment-coverage.ttl
 docs/clause-map.md
 ```

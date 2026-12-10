@@ -1,0 +1,11 @@
+{
+  "title": "gufo-xsd11-datatypes",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl",
+    "builtins": "builtins.ttl",
+    "conformance": "conformance.ttl",
+    "facets": "facets.ttl",
+    "values": "values.ttl"
+  }
+}
